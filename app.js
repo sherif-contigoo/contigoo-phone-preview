@@ -60,7 +60,7 @@ const categories=[
 
 // English copy remains the source text; Arabic covers the whole review journey.
 const arabic = {
-  'Language':'اللغة', 'Auto (device language)':'تلقائي (لغة الجهاز)',
+  'Language':'اللغة', 'Auto':'تلقائي', 'Auto (device language)':'تلقائي (لغة الجهاز)',
   'Skip to services':'انتقل إلى الخدمات', 'Contigoo home':'كونتيجو — الرئيسية',
   'A little help. A happier home.':'مساعدة بسيطة، وبيت أسعد.',
   'YOUR NEIGHBOURHOOD':'منطقتك', 'Choose your area':'اختر منطقتك',
@@ -126,8 +126,13 @@ const arabic = {
   'One business. More possibilities.':'نشاط واحد. وفرص أكتر.', 'Your home, in good hands.':'بيتك في أيد أمينة.',
   'This is the end of this design-preview journey. No account, booking, product listing or order has been created.':'دي نهاية خطوات معاينة التصميم. لم يتم إنشاء أي حساب أو حجز أو منتج أو طلب.',
   'Back to exploring':'ارجع للاستكشاف',
+  'Registration preview':'معاينة إنشاء حساب', 'Sign-in preview':'معاينة تسجيل الدخول',
+  'Back to account options':'ارجع لخيارات الحساب',
   'Continue with your {category} request.':'كمّل طلبك في قسم {category}.',
   'After signing in, you would continue your {category} request.':'بعد تسجيل الدخول، هتكمّل طلبك في قسم {category}.',
+  'After creating an account, you would continue your {category} request.':'بعد إنشاء حساب، هتكمّل طلبك في قسم {category}.',
+  'After creating an account, you would continue with the problem you described.':'بعد إنشاء حساب، هتكمّل طلب المساعدة للمشكلة اللي وصفتها.',
+  'After creating an account, you would be able to manage service requests and product orders.':'بعد إنشاء حساب، هتقدر تدير طلبات الخدمات والمنتجات.',
   'Explore {category}':'اكتشف {category}', 'Explore all {count} categories':'اكتشف كل الأقسام ({count})',
   '{total} categories found. {shown} shown.':'تم العثور على {total} قسم. المعروض {shown}.',
   'Browsing for {area}':'الخدمات في {area}',
@@ -200,7 +205,7 @@ function applyLanguage(){
   document.title=language==='ar'?'كونتيجو · بيتك في أيد أمينة':'Contigoo · Feel at home';
   document.querySelector('meta[name="description"]').content=language==='ar'?'كونتيجو — مساعدة لكل احتياجات بيتك.':'Contigoo — a little help for everything at home.';
   localize();
-  $('#languageMode').value=languageMode;
+  document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===languageMode)));
   $('#languageStatus').textContent=t(languageMode==='auto'?'Following your device language: {language}.':'Selected language: {language}.',{language:language==='ar'?'العربية':'English'});
   $('#locationLabel').textContent=state.location||t('Choose your area');
   renderCategories();
@@ -273,9 +278,9 @@ function openAccount(){
   activeView='account';
   const returning=state.authMode==='signin';
   const context=state.intent==='service'?t('Continue with your {category} request.',{category:language==='ar'?t(state.selectedCategory.name):state.selectedCategory.name.toLowerCase()}):state.intent==='problem'?'Your problem description is kept while you continue.':state.intent==='business'?'Your services and your products, together in one place.':'Choose how you’d like to use Contigoo.';
-  show(`${state.intent==='service'||state.intent==='problem'?'<button class="back-button" id="backToIntent">Back to your request</button>':''}<span class="sheet-icon">${icon('user')}</span><h2>${returning?'Welcome back.':'Make yourself at home.'}</h2><p class="intro">${escapeHTML(context)}</p><div class="account-tabs" role="group" aria-label="Account access"><button data-mode="register" aria-pressed="${!returning}">Create account</button><button data-mode="signin" aria-pressed="${returning}">Sign in</button></div><p class="field-label">${returning?'Preview your workspace':'How will you use Contigoo?'}</p><div class="sheet-options"><button class="option" data-role="customer" aria-pressed="${state.role==='customer'}">${icon('home')}<span><strong>Customer</strong><small>Get help at home and shop for products.</small></span></button><button class="option" data-role="business" aria-pressed="${state.role==='business'}">${icon('store')}<span><strong>Business / provider</strong><small>Offer services, sell products, or do both.</small></span></button></div><div id="offeringFields" ${state.role==='business'?'':'hidden'}><p class="field-label">What do you offer?</p><div class="offer-options" role="group" aria-label="Business offerings">${['services','products','both'].map(v=>`<button data-offering="${v}" aria-pressed="${state.offering===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div><p class="sheet-caption">Services and products share one business account.</p></div><button class="primary-button sheet-full" id="continueAccount">Preview this journey</button><p class="preview-note">Account-flow preview only. Sign-in and registration are not connected. No personal information is collected or account created.</p>`);
+  show(`${state.intent==='service'||state.intent==='problem'?'<button class="back-button" id="backToIntent">Back to your request</button>':''}<span class="sheet-icon">${icon('user')}</span><h2>${returning?'Welcome back.':'Make yourself at home.'}</h2><p class="intro">${escapeHTML(context)}</p><div class="account-tabs" role="group" aria-label="Account access"><button data-mode="register">Create account</button><button data-mode="signin">Sign in</button></div><p class="field-label">${returning?'Preview your workspace':'How will you use Contigoo?'}</p><div class="sheet-options"><button class="option" data-role="customer" aria-pressed="${state.role==='customer'}">${icon('home')}<span><strong>Customer</strong><small>Get help at home and shop for products.</small></span></button><button class="option" data-role="business" aria-pressed="${state.role==='business'}">${icon('store')}<span><strong>Business / provider</strong><small>Offer services, sell products, or do both.</small></span></button></div><div id="offeringFields" ${state.role==='business'?'':'hidden'}><p class="field-label">What do you offer?</p><div class="offer-options" role="group" aria-label="Business offerings">${['services','products','both'].map(v=>`<button data-offering="${v}" aria-pressed="${state.offering===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div><p class="sheet-caption">Services and products share one business account.</p></div><button class="primary-button sheet-full" id="continueAccount">Preview this journey</button><p class="preview-note">Account-flow preview only. Sign-in and registration are not connected. No personal information is collected or account created.</p>`);
   $('#backToIntent')?.addEventListener('click',()=>state.intent==='service'?openCategory(state.selectedCategory.id):openProblem());
-  sheet.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{state.authMode=b.dataset.mode;openAccount();}));
+  sheet.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{state.authMode=b.dataset.mode;openJourneyPreview();}));
   sheet.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>{state.role=b.dataset.role;sheet.querySelectorAll('[data-role]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#offeringFields').hidden=state.role!=='business';}));
   sheet.querySelectorAll('[data-offering]').forEach(b=>b.addEventListener('click',()=>{state.offering=b.dataset.offering;sheet.querySelectorAll('[data-offering]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
   $('#continueAccount').addEventListener('click',openJourneyPreview);
@@ -283,8 +288,9 @@ function openAccount(){
 function openJourneyPreview(){
   activeView='journey';
   const business=state.role==='business';
-  const next=business?(state.offering==='both'?'Your business profile, services and product catalogue will share one workspace.':state.offering==='services'?'Your business profile and service listings will live in one workspace.':'Your business profile and product catalogue will live in one workspace.'):(state.intent==='service'?t('After signing in, you would continue your {category} request.',{category:language==='ar'?t(state.selectedCategory.name):state.selectedCategory.name.toLowerCase()}):state.intent==='problem'?'After signing in, you would continue with the problem you described.':'After signing in, you would be able to manage service requests and product orders.');
-  show(`<div class="preview-complete"><span class="sheet-icon">${icon(business?'store':'home')}</span><h2>${business?'One business. More possibilities.':'Your home, in good hands.'}</h2><p class="intro">${escapeHTML(next)}</p><p class="preview-note">This is the end of this design-preview journey. No account, booking, product listing or order has been created.</p><button class="primary-button sheet-full" id="backHome">Back to exploring</button></div>`);
+  const next=business?(state.offering==='both'?'Your business profile, services and product catalogue will share one workspace.':state.offering==='services'?'Your business profile and service listings will live in one workspace.':'Your business profile and product catalogue will live in one workspace.'):(state.intent==='service'?t(state.authMode==='signin'?'After signing in, you would continue your {category} request.':'After creating an account, you would continue your {category} request.',{category:language==='ar'?t(state.selectedCategory.name):state.selectedCategory.name.toLowerCase()}):state.intent==='problem'?(state.authMode==='signin'?'After signing in, you would continue with the problem you described.':'After creating an account, you would continue with the problem you described.'):(state.authMode==='signin'?'After signing in, you would be able to manage service requests and product orders.':'After creating an account, you would be able to manage service requests and product orders.'));
+  show(`<div class="preview-complete"><button class="back-button" id="backToAccount">Back to account options</button><p class="eyebrow">${state.authMode==='signin'?'Sign-in preview':'Registration preview'}</p><span class="sheet-icon">${icon(business?'store':'home')}</span><h2>${business?'One business. More possibilities.':'Your home, in good hands.'}</h2><p class="intro">${escapeHTML(next)}</p><p class="preview-note">This is the end of this design-preview journey. No account, booking, product listing or order has been created.</p><button class="primary-button sheet-full" id="backHome">Back to exploring</button></div>`);
+  $('#backToAccount').addEventListener('click',openAccount);
   $('#backHome').addEventListener('click',close);
 }
 function goServices(){document.getElementById('services').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});$('#serviceSearch').focus({preventScroll:true});}
@@ -301,8 +307,10 @@ $('#categoryGrid').addEventListener('click',e=>{const button=e.target.closest('[
 $('#allCategories').addEventListener('click',()=>{state.expanded=!state.expanded;renderCategories();});
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{state.filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});renderCategories();}));
 $('#clearSearch').addEventListener('click',()=>{state.query='';state.filter='all';$('#serviceSearch').value='';document.querySelector('[data-filter="all"]').click();$('#serviceSearch').focus();});
-$('#languageMode').addEventListener('change',event=>{
-  languageMode=event.target.value;
+$('#languageMode').addEventListener('click',event=>{
+  const button=event.target.closest('[data-language]');
+  if(!button)return;
+  languageMode=button.dataset.language;
   try{localStorage.setItem(languageStorageKey,languageMode);}catch{/* Keep switching usable when storage is blocked. */}
   applyLanguage();
 });

@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f5faf8">
   <meta name="description" content="Contigoo — a little help for everything at home.">
   <title>Contigoo · Feel at home</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=e901f6193b489170">
+  <script src="app.js?v=aea39b5b66ae3339" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to services</a>
@@ -18,12 +18,12 @@
       <button class="location-button" id="locationButton" aria-haspopup="dialog"><span class="location-symbol" data-icon="pin"></span><span><small>YOUR NEIGHBOURHOOD</small><strong id="locationLabel">Choose your area</strong></span><span data-icon="chevron"></span></button>
     </div>
     <div class="language-controls">
-      <label for="languageMode">Language</label>
-      <select id="languageMode" aria-describedby="languageStatus">
-        <option value="auto">Auto (device language)</option>
-        <option value="ar" lang="ar">العربية</option>
-        <option value="en" lang="en">English</option>
-      </select>
+      <span id="languageLabel">Language</span>
+      <div id="languageMode" class="language-buttons" role="group" aria-labelledby="languageLabel" aria-describedby="languageStatus">
+        <button type="button" data-language="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-language="ar" lang="ar" aria-pressed="false">العربية</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+      </div>
       <span id="languageStatus" class="sr-only" role="status"></span>
     </div>
   </header>
