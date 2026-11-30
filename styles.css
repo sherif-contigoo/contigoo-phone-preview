@@ -21,6 +21,7 @@ dialog{border:1px solid #dce6df;border-radius:25px;padding:32px;max-width:460px;
 .language-buttons{display:flex;gap:4px;padding:3px;border:1px solid #bdcec2;border-radius:12px;background:white}
 .language-buttons button{min-height:44px;min-width:58px;padding:8px 12px;border-radius:8px;background:transparent;color:var(--ink);font-size:14px}
 .language-buttons button[aria-pressed=true]{background:var(--ink);color:white}
+.toast{pointer-events:none}
 [dir=rtl]{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
 [dir=rtl] :is(h1,h2,h3,.eyebrow,.location-button small){letter-spacing:normal}
 [dir=rtl] :is(h1,h2,h3){line-height:1.45}
