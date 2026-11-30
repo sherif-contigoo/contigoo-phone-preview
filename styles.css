@@ -14,3 +14,32 @@ dialog{border:1px solid #dce6df;border-radius:25px;padding:32px;max-width:460px;
 
 /* Comfortable, legible labels on the mobile review screen. */
 @media(max-width:540px){.category-name{font-size:14px;max-width:108px}.category-card{min-height:140px}.search-wrap input{font-size:14px}.filter{font-size:14px}.need-help p,.business-copy p:not(.eyebrow){font-size:14px}.nav-item{font-size:13px}.location-button strong{font-size:14px}.all-categories{font-size:14px}}
+
+/* A visible device/manual language choice, with native keyboard support. */
+.language-controls{max-width:1160px;margin:auto;padding:0 24px 12px;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.language-controls label{font-size:14px;color:var(--muted)}
+.language-controls select{min-height:44px;max-width:230px;padding:8px 12px;border:1px solid #bdcec2;border-radius:10px;background:white;color:var(--ink);font-size:14px}
+[dir=rtl]{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[dir=rtl] :is(h1,h2,h3,.eyebrow,.location-button small){letter-spacing:normal}
+[dir=rtl] :is(h1,h2,h3){line-height:1.45}
+[dir=rtl] .hero-copy h1{white-space:normal}
+[dir=rtl] .location-button{margin-left:0;margin-right:auto;text-align:right}
+[dir=rtl] .option{text-align:right}
+[dir=rtl] .close-button{right:auto;left:16px}
+[dir=rtl] dialog h2{padding-right:0;padding-left:25px}
+[dir=rtl] .preview-complete h2{padding:0}
+[dir=rtl] .page-footer small{margin-left:0;margin-right:auto}
+[dir=rtl] .need-help .secondary-button{margin-left:0;margin-right:auto}
+[dir=rtl] .skip-link{left:auto;right:20px}
+@media(max-width:800px){[dir=rtl] .need-help .secondary-button{margin-right:62px}[dir=rtl] .page-footer small{margin:0}}
+@media(max-width:540px){
+  .language-controls{padding:0 20px 12px}
+  [dir=rtl] .hero{min-height:390px}
+  [dir=rtl] .home-art{right:auto;left:-19px}
+  [dir=rtl] .hero-footnote{max-width:150px}
+  [dir=rtl] .business-art{right:auto;left:-30px}
+  [dir=rtl] .need-help .secondary-button{margin:3px 0 0}
+  [dir=rtl] .business-copy p:not(.eyebrow){max-width:230px}
+  [dir=rtl] .category-name{font-size:14px;line-height:1.6}
+}
+@media(max-width:360px){[dir=rtl] .home-art{right:auto;left:-17px}}

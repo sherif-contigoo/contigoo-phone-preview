@@ -17,6 +17,15 @@
       <span class="header-tagline">A little help. A happier home.</span>
       <button class="location-button" id="locationButton" aria-haspopup="dialog"><span class="location-symbol" data-icon="pin"></span><span><small>YOUR NEIGHBOURHOOD</small><strong id="locationLabel">Choose your area</strong></span><span data-icon="chevron"></span></button>
     </div>
+    <div class="language-controls">
+      <label for="languageMode">Language</label>
+      <select id="languageMode" aria-describedby="languageStatus">
+        <option value="auto">Auto (device language)</option>
+        <option value="ar" lang="ar">العربية</option>
+        <option value="en" lang="en">English</option>
+      </select>
+      <span id="languageStatus" class="sr-only" role="status"></span>
+    </div>
   </header>
 
   <main id="main">
