@@ -208,6 +208,7 @@ function applyLanguage(){
   document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===languageMode)));
   $('#languageStatus').textContent=t(languageMode==='auto'?'Following your device language: {language}.':'Selected language: {language}.',{language:language==='ar'?'العربية':'English'});
   $('#locationLabel').textContent=state.location||t('Choose your area');
+  if(toastContent&&!$('#toast').hidden)$('#toast').textContent=t(toastContent.message,toastContent.values);
   renderCategories();
   if(sheet.open){
     const draftArea=$('#area')?.value;
@@ -226,7 +227,13 @@ const state={filter:'all',query:'',expanded:false,location:'',intent:'account',s
 const $=s=>document.querySelector(s);
 const sheet=$('#sheet');
 let returnFocus=null;
+let openingControl=null;
 let toastTimer;
+let toastContent=null;
+// Safari touch clicks need not focus buttons. Remember the actual opener.
+document.addEventListener('click',event=>{
+  if(!sheet.open)openingControl=event.target.closest('button,a')||openingControl;
+},true);
 
 function renderCategories(){
   const matching=categories.filter(c=>(state.filter==='all'||c.group===state.filter)&&normalizeSearch(state.query).trim().split(/\s+/).every(word=>normalizeSearch(`${c.name} ${c.terms} ${c.items.join(' ')} ${arabicCatalogue[c.id].flat().join(' ')}`).includes(word)));
@@ -239,7 +246,7 @@ function renderCategories(){
   all.setAttribute('aria-expanded',String(state.expanded));
 }
 function show(content){
-  if(!sheet.open)returnFocus=document.activeElement;
+  if(!sheet.open)returnFocus=openingControl||document.activeElement;
   $('#sheetContent').innerHTML=content;
   localize(sheet);
   paintIcons(sheet);
@@ -249,14 +256,17 @@ function show(content){
   $('#closeSheet').focus();
 }
 function close(){sheet.close();}
-sheet.addEventListener('close',()=>{if(returnFocus?.isConnected)returnFocus.focus();});
+sheet.addEventListener('close',()=>{
+  const target=returnFocus?.isConnected&&returnFocus!==document.body?returnFocus:$('#navServices');
+  target.focus({preventScroll:true});openingControl=null;
+});
 sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
 $('#closeSheet').addEventListener('click',close);
-function toast(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,4500);}
+function toast(message,values={}){clearTimeout(toastTimer);toastContent={message,values};$('#toast').textContent=t(message,values);$('#toast').hidden=false;toastTimer=setTimeout(()=>{$('#toast').hidden=true;toastContent=null;},4500);}
 function openLocation(){
   activeView='location';
   show(`<span class="sheet-icon">${icon('pin')}</span><h2>Help, closer to home.</h2><p class="intro">Choose the neighbourhood you’re browsing for. You can change it whenever you need.</p><form id="locationForm"><label class="field-label" for="area">City or neighbourhood</label><input class="field" id="area" name="area" placeholder="e.g. Maadi, Cairo" maxlength="60" value="${escapeHTML(state.location)}" autocomplete="off" required><p class="sheet-caption">An area is enough for now. No full address needed.</p><button class="primary-button sheet-full" type="submit">Use this area ${icon('check')}</button></form><p class="preview-note">This preview remembers your area only while this page is open. Provider coverage hasn’t been connected yet.</p>`);
-  $('#locationForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#area').value.trim();if(!value){$('#area').setCustomValidity(t('Please enter a city or neighbourhood.'));$('#area').reportValidity();return;}state.location=value;$('#locationLabel').textContent=value;close();toast(t('Browsing for {area}',{area:value}));});
+  $('#locationForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#area').value.trim();if(!value){$('#area').setCustomValidity(t('Please enter a city or neighbourhood.'));$('#area').reportValidity();return;}state.location=value;$('#locationLabel').textContent=value;close();toast('Browsing for {area}',{area:value});});
   $('#area').addEventListener('input',()=>$('#area').setCustomValidity(''));
 }
 function openCategory(id){
