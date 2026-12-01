@@ -35,31 +35,50 @@ const paths = {
   metal:'<path d="M3 3h18v18H3ZM7 3v18m5-18v18m5-18v18M3 8h18M3 16h18"/>'
 };
 function icon(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.tool}</svg>`;}
+const photoRoot = new URL('.', document.currentScript.src);
+const categoryPhoto = {plumbing:'leaking-tap',ac:'ac-remote'};
+function photo(name, className, loading='eager'){
+  return `<img class="${className}" src="${new URL(name+'.webp',photoRoot).href}" alt="" loading="${loading}" decoding="async" width="640" height="426">`;
+}
 function paintIcons(root=document){root.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));}
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const categories=[
-  {id:'plumbing',name:'Plumbing',icon:'water',group:'repair',color:'#e2eff4',ink:'#387791',terms:'tap leak leaky dripping pipe drain bathroom kitchen toilet sink',items:['Leaking taps & pipes','Blocked sinks & drains','Bathroom fittings']},
-  {id:'electrical',name:'Electrical',icon:'bolt',group:'repair',color:'#fff0cf',ink:'#a27822',terms:'power wiring socket lighting lamp switch',items:['Sockets & switches','Lights & fixtures','Electrical fault inspection']},
-  {id:'ac',name:'Air conditioning',icon:'air',group:'repair',color:'#e3ecee',ink:'#487d85',terms:'ac freon central cooling ventilation filter',items:['AC cleaning & maintenance','Cooling fault inspection','Central air conditioning']},
-  {id:'carpentry',name:'Carpentry',icon:'chair',group:'repair',color:'#f5e4d8',ink:'#9a6741',terms:'wood furniture bed wardrobe cupboard cabinet assembly',items:['Furniture repair & assembly','Doors & cabinets','Custom carpentry enquiry']},
-  {id:'cleaning',name:'Cleaning',icon:'clean',group:'care',color:'#eae5f4',ink:'#80659e',terms:'normal deep cleaning sofa mattress move dust',items:['Regular home cleaning','Deep cleaning','Move-in / move-out cleaning']},
-  {id:'painting',name:'Painting & repairs',icon:'paint',group:'improve',color:'#e8eddb',ink:'#738442',terms:'civil wall paint plaster cracks decorating',items:['Interior painting','Wall repairs & preparation','Civil repair enquiry']},
-  {id:'appliances',name:'Appliance repair',icon:'appliance',group:'repair',color:'#e3eeed',ink:'#4b817c',terms:'washing machine fridge refrigerator oven cooker dishwasher',items:['Washing machines','Refrigerators','Ovens & kitchen appliances'],proposed:true},
-  {id:'pests',name:'Pest control',icon:'bug',group:'care',color:'#f6e7dc',ink:'#a46e47',terms:'insect bug cockroach ant mosquito rodent',items:['Household pest inspection','Insect treatment enquiry','Rodent control enquiry']},
-  {id:'windows',name:'Doors & windows',icon:'window',group:'repair',color:'#e3ecf5',ink:'#597a9f',terms:'glass sliding shutter hinge aluminium aluminum screen',items:['Aluminum doors & windows','Hinges & sliding tracks','Window repair enquiry']},
-  {id:'gypsum',name:'Gypsum & ceilings',icon:'ceiling',group:'improve',color:'#f0e9df',ink:'#8a765c',terms:'board ceiling partition false plasterboard',items:['Gypsum board installation','Ceiling repairs','Partitions & finishing']},
-  {id:'gardens',name:'Gardens',icon:'leaf',group:'care',color:'#e4eedb',ink:'#61814c',terms:'gardening lawn plants irrigation trim',items:['Garden maintenance','Plant care','Irrigation enquiry']},
-  {id:'pools',name:'Pool care',icon:'pool',group:'care',color:'#e0eef4',ink:'#4a819a',terms:'swimming pool filter pump',items:['Pool cleaning','Pool maintenance','Pool equipment inspection']},
-  {id:'flooring',name:'Floors & tiles',icon:'tile',group:'improve',color:'#efe8dc',ink:'#8e7654',terms:'floor tile ceramic grout parquet marble',items:['Tile repairs','Grouting','Flooring installation enquiry'],proposed:true},
-  {id:'locks',name:'Locks & security',icon:'lock',group:'repair',color:'#ece8f1',ink:'#7d6d90',terms:'locksmith key lock security',items:['Lock replacement','Lock repair','Home security fittings'],proposed:true},
-  {id:'waterproofing',name:'Damp & leaks',icon:'shield',group:'repair',color:'#e2eeeb',ink:'#4f8276',terms:'roof damp waterproofing moisture sealing balcony',items:['Damp inspection','Roof waterproofing enquiry','Bathroom sealing'],proposed:true},
-  {id:'technology',name:'Home technology',icon:'wifi',group:'repair',color:'#e5eaf3',ink:'#63799c',terms:'wifi router internet smart home intercom camera',items:['Home Wi-Fi setup','Smart-home setup','Intercom & device installation'],proposed:true},
-  {id:'water',name:'Tanks & pumps',icon:'tank',group:'care',color:'#e1f0f0',ink:'#477f85',terms:'water tank pump pressure filter heater',items:['Water tank cleaning','Pump inspection','Water filter maintenance'],proposed:true},
-  {id:'metalwork',name:'Metalwork',icon:'metal',group:'improve',color:'#e8ebe7',ink:'#6a7c62',terms:'iron steel gate railing welding metal',items:['Gates & railings','Metal repairs','Welding enquiry'],proposed:true}
+  {id:'plumbing',name:'Plumbing',group:'repair',terms:'tap leak leaky dripping pipe drain bathroom kitchen toilet sink',items:['Leaking taps & pipes','Blocked sinks & drains','Bathroom fittings']},
+  {id:'electrical',name:'Electrical',group:'repair',terms:'power wiring socket lighting lamp switch',items:['Sockets & switches','Lights & fixtures','Electrical fault inspection']},
+  {id:'ac',name:'Air conditioning',group:'repair',terms:'ac freon central cooling ventilation filter',items:['AC cleaning & maintenance','Cooling fault inspection','Central air conditioning']},
+  {id:'carpentry',name:'Carpentry',group:'repair',terms:'wood furniture bed wardrobe cupboard cabinet assembly',items:['Furniture repair & assembly','Doors & cabinets','Custom carpentry enquiry']},
+  {id:'cleaning',name:'Cleaning',group:'care',terms:'normal deep cleaning sofa mattress move dust',items:['Regular home cleaning','Deep cleaning','Move-in / move-out cleaning']},
+  {id:'painting',name:'Painting & repairs',group:'improve',terms:'civil wall paint plaster cracks decorating',items:['Interior painting','Wall repairs & preparation','Civil repair enquiry']},
+  {id:'appliances',name:'Appliance repair',group:'repair',terms:'washing machine fridge refrigerator oven cooker dishwasher',items:['Washing machines','Refrigerators','Ovens & kitchen appliances'],proposed:true},
+  {id:'pests',name:'Pest control',group:'care',terms:'insect bug cockroach ant mosquito rodent',items:['Household pest inspection','Insect treatment enquiry','Rodent control enquiry']},
+  {id:'windows',name:'Doors & windows',group:'repair',terms:'glass sliding shutter hinge aluminium aluminum screen',items:['Aluminum doors & windows','Hinges & sliding tracks','Window repair enquiry']},
+  {id:'gypsum',name:'Gypsum & ceilings',group:'improve',terms:'board ceiling partition false plasterboard',items:['Gypsum board installation','Ceiling repairs','Partitions & finishing']},
+  {id:'gardens',name:'Gardens',group:'care',terms:'gardening lawn plants irrigation trim',items:['Garden maintenance','Plant care','Irrigation enquiry']},
+  {id:'pools',name:'Pool care',group:'care',terms:'swimming pool filter pump',items:['Pool cleaning','Pool maintenance','Pool equipment inspection']},
+  {id:'flooring',name:'Floors & tiles',group:'improve',terms:'floor tile ceramic grout parquet marble',items:['Tile repairs','Grouting','Flooring installation enquiry'],proposed:true},
+  {id:'locks',name:'Locks & security',group:'repair',terms:'locksmith key lock security',items:['Lock replacement','Lock repair','Home security fittings'],proposed:true},
+  {id:'waterproofing',name:'Damp & leaks',group:'repair',terms:'roof damp waterproofing moisture sealing balcony',items:['Damp inspection','Roof waterproofing enquiry','Bathroom sealing'],proposed:true},
+  {id:'technology',name:'Home technology',group:'repair',terms:'wifi router internet smart home intercom camera',items:['Home Wi-Fi setup','Smart-home setup','Intercom & device installation'],proposed:true},
+  {id:'water',name:'Tanks & pumps',group:'care',terms:'water tank pump pressure filter heater',items:['Water tank cleaning','Pump inspection','Water filter maintenance'],proposed:true},
+  {id:'metalwork',name:'Metalwork',group:'improve',terms:'iron steel gate railing welding metal',items:['Gates & railings','Metal repairs','Welding enquiry'],proposed:true}
 ];
 
 // English copy remains the source text; Arabic covers the whole review journey.
 const arabic = {
+  'New to Contigoo?':'أول مرة تستخدم كونتيجو؟',
+  'What brings you here?':'إيه اللي جابك هنا؟',
+  'I need a service':'محتاج خدمة',
+  'I’m a business owner':'أنا صاحب نشاط تجاري',
+  'Skip guide':'تخطّي الجولة',
+  'Getting started':'ابدأ مع كونتيجو',
+  'Tap Find a service to see the kinds of help available for your home.':'اضغط على «ابحث عن خدمة» وشوف أنواع المساعدة المتاحة لبيتك.',
+  'Search for what needs fixing, or choose a service below.':'ابحث عن اللي محتاج يتصلّح، أو اختار خدمة من اللي تحت.',
+  'Tap Grow your business to see how to offer services, sell products, or do both.':'اضغط على «نمّي شغلك» علشان تعرف إزاي تقدّم خدمات أو تبيع منتجات أو تعمل الاتنين.',
+  'Choose what you offer, then create your business account. Already have one? Select Sign in.':'اختار بتقدّم إيه، وبعدها اضغط «إنشاء حساب». عندك حساب بالفعل؟ اختار «تسجيل الدخول».',
+  'What’s happening at home?':'إيه اللي محتاج مساعدة في البيت؟',
+  'Something’s leaking':'فيه حاجة بتسرّب ميّه',
+  'The room won’t cool down':'الأوضة مش بتبرد',
+  'Browse all services':'تصفّح كل الخدمات',
   'Language':'اللغة', 'Auto':'تلقائي', 'Auto (device language)':'تلقائي (لغة الجهاز)',
   'Skip to services':'انتقل إلى الخدمات', 'Contigoo home':'كونتيجو — الرئيسية',
   'A little help. A happier home.':'مساعدة بسيطة، وبيت أسعد.',
@@ -205,6 +224,7 @@ function applyLanguage(){
   document.title=language==='ar'?'كونتيجو · بيتك في أيد أمينة':'Contigoo · Feel at home';
   document.querySelector('meta[name="description"]').content=language==='ar'?'كونتيجو — مساعدة لكل احتياجات بيتك.':'Contigoo — a little help for everything at home.';
   localize();
+  updateGuideTip();
   document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===languageMode)));
   $('#languageStatus').textContent=t(languageMode==='auto'?'Following your device language: {language}.':'Selected language: {language}.',{language:language==='ar'?'العربية':'English'});
   $('#locationLabel').textContent=state.location||t('Choose your area');
@@ -238,7 +258,7 @@ document.addEventListener('click',event=>{
 function renderCategories(){
   const matching=categories.filter(c=>(state.filter==='all'||c.group===state.filter)&&normalizeSearch(state.query).trim().split(/\s+/).every(word=>normalizeSearch(`${c.name} ${c.terms} ${c.items.join(' ')} ${arabicCatalogue[c.id].flat().join(' ')}`).includes(word)));
   const visible=state.expanded||state.query||state.filter!=='all'?matching:matching.slice(0,6);
-  $('#categoryGrid').innerHTML=visible.map(c=>`<button class="category-card" data-category="${c.id}" style="--tile:${c.color};--tile-ink:${c.ink}" aria-label="${escapeHTML(t('Explore {category}',{category:t(c.name)}))}"><span class="category-icon">${icon(c.icon)}</span><span class="category-name">${t(c.name)}</span></button>`).join('');
+  $('#categoryGrid').innerHTML=visible.map(c=>`<button class="category-card" data-category="${c.id}" aria-label="${escapeHTML(t('Explore {category}',{category:t(c.name)}))}">${photo(categoryPhoto[c.id]||c.id,"category-photo","lazy")}<span class="category-name">${t(c.name)}</span></button>`).join('');
   $('#emptySearch').hidden=matching.length!==0;
   $('#searchStatus').textContent=t('{total} categories found. {shown} shown.',{total:matching.length,shown:visible.length});
   const all=$('#allCategories');all.hidden=!!state.query||state.filter!=='all';
@@ -254,9 +274,11 @@ function show(content){
   if(!sheet.open)sheet.showModal();
   sheet.scrollTop=0;
   $('#closeSheet').focus();
+  if(guideStep==='businessAccount'&&activeView==='account')pointToGuideControl();
 }
 function close(){sheet.close();}
 sheet.addEventListener('close',()=>{
+  if(guideStep==='businessAccount')dismissGuide();
   const target=returnFocus?.isConnected&&returnFocus!==document.body?returnFocus:$('#navServices');
   target.focus({preventScroll:true});openingControl=null;
 });
@@ -265,7 +287,7 @@ $('#closeSheet').addEventListener('click',close);
 function toast(message,values={}){clearTimeout(toastTimer);toastContent={message,values};$('#toast').textContent=t(message,values);$('#toast').hidden=false;toastTimer=setTimeout(()=>{$('#toast').hidden=true;toastContent=null;},4500);}
 function openLocation(){
   activeView='location';
-  show(`<span class="sheet-icon">${icon('pin')}</span><h2>Help, closer to home.</h2><p class="intro">Choose the neighbourhood you’re browsing for. You can change it whenever you need.</p><form id="locationForm"><label class="field-label" for="area">City or neighbourhood</label><input class="field" id="area" name="area" placeholder="e.g. Maadi, Cairo" maxlength="60" value="${escapeHTML(state.location)}" autocomplete="off" required><p class="sheet-caption">An area is enough for now. No full address needed.</p><button class="primary-button sheet-full" type="submit">Use this area ${icon('check')}</button></form><p class="preview-note">This preview remembers your area only while this page is open. Provider coverage hasn’t been connected yet.</p>`);
+  show(`${photo("neighbourhood","sheet-photo")}<h2>Help, closer to home.</h2><p class="intro">Choose the neighbourhood you’re browsing for. You can change it whenever you need.</p><form id="locationForm"><label class="field-label" for="area">City or neighbourhood</label><input class="field" id="area" name="area" placeholder="e.g. Maadi, Cairo" maxlength="60" value="${escapeHTML(state.location)}" autocomplete="off" required><p class="sheet-caption">An area is enough for now. No full address needed.</p><button class="primary-button sheet-full" type="submit">Use this area ${icon('check')}</button></form><p class="preview-note">This preview remembers your area only while this page is open. Provider coverage hasn’t been connected yet.</p>`);
   $('#locationForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#area').value.trim();if(!value){$('#area').setCustomValidity(t('Please enter a city or neighbourhood.'));$('#area').reportValidity();return;}state.location=value;$('#locationLabel').textContent=value;close();toast('Browsing for {area}',{area:value});});
   $('#area').addEventListener('input',()=>$('#area').setCustomValidity(''));
 }
@@ -273,22 +295,26 @@ function openCategory(id){
   activeView='category';
   const category=categories.find(c=>c.id===id);if(!category)return;
   state.selectedCategory=category;state.intent='service';
-  show(`<span class="sheet-icon" style="background:${category.color};color:${category.ink}">${icon(category.icon)}</span><h2>${category.name}</h2><p class="intro">A little attention makes a big difference. Explore help with:</p><ul class="service-list">${category.items.map(item=>`<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul><button class="primary-button sheet-full" id="requestService">Request help ${icon('tool')}</button><p class="preview-note">${category.proposed?t('Suggested category for review.')+' ':''}${t('Preview only. Services, provider coverage and prices are not live.')}</p>`);
+  show(`${photo(categoryPhoto[category.id]||category.id,"sheet-photo")}<h2>${category.name}</h2><p class="intro">A little attention makes a big difference. Explore help with:</p><ul class="service-list">${category.items.map(item=>`<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul><button class="primary-button sheet-full" id="requestService">Request help ${icon('tool')}</button><p class="preview-note">${category.proposed?t('Suggested category for review.')+' ':''}${t('Preview only. Services, provider coverage and prices are not live.')}</p>`);
   $('#requestService').addEventListener('click',()=>{state.role='customer';openAccount();});
 }
 function openProblem(){
   activeView='problem';
   state.intent='problem';state.selectedCategory=null;
-  show(`<span class="sheet-icon">${icon('message')}</span><h2>What’s happening at home?</h2><p class="intro">Tell us what needs attention. A short description is a great place to start.</p><form id="problemForm"><label class="field-label" for="problem">Describe the problem</label><textarea class="field" id="problem" minlength="8" maxlength="500" required placeholder="For example: the kitchen tap keeps dripping, even when it’s closed.">${escapeHTML(state.problem)}</textarea><button class="primary-button sheet-full" type="submit">Continue</button></form><p class="preview-note">Use an example for this preview. No request will be sent.</p>`);
+  show(`${photo("describe-repair","sheet-photo")}<h2>What’s happening at home?</h2><p class="intro">Tell us what needs attention. A short description is a great place to start.</p><form id="problemForm"><label class="field-label" for="problem">Describe the problem</label><textarea class="field" id="problem" minlength="8" maxlength="500" required placeholder="For example: the kitchen tap keeps dripping, even when it’s closed.">${escapeHTML(state.problem)}</textarea><button class="primary-button sheet-full" type="submit">Continue</button></form><p class="preview-note">Use an example for this preview. No request will be sent.</p>`);
   $('#problemForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#problem').value.trim();if(value.length<8){$('#problem').setCustomValidity(t('Please add a little more detail (at least 8 characters).'));$('#problem').reportValidity();return;}state.problem=value;state.role='customer';openAccount();});
   $('#problem').addEventListener('input',()=>$('#problem').setCustomValidity(''));
 }
-function openBusiness(){state.intent='business';state.role='business';state.selectedCategory=null;openAccount();}
+function openBusiness(){
+  if(guideStep==='joinBusiness')guideStep='businessAccount';
+  state.intent='business';state.role='business';state.selectedCategory=null;openAccount();
+  if(guideStep==='businessAccount')pointToGuideControl(true);
+}
 function openAccount(){
   activeView='account';
   const returning=state.authMode==='signin';
   const context=state.intent==='service'?t('Continue with your {category} request.',{category:language==='ar'?t(state.selectedCategory.name):state.selectedCategory.name.toLowerCase()}):state.intent==='problem'?'Your problem description is kept while you continue.':state.intent==='business'?'Your services and your products, together in one place.':'Choose how you’d like to use Contigoo.';
-  show(`${state.intent==='service'||state.intent==='problem'?'<button class="back-button" id="backToIntent">Back to your request</button>':''}<span class="sheet-icon">${icon('user')}</span><h2>${returning?'Welcome back.':'Make yourself at home.'}</h2><p class="intro">${escapeHTML(context)}</p><div class="account-tabs" role="group" aria-label="Account access"><button data-mode="register">Create account</button><button data-mode="signin">Sign in</button></div><p class="field-label">${returning?'Preview your workspace':'How will you use Contigoo?'}</p><div class="sheet-options"><button class="option" data-role="customer" aria-pressed="${state.role==='customer'}">${icon('home')}<span><strong>Customer</strong><small>Get help at home and shop for products.</small></span></button><button class="option" data-role="business" aria-pressed="${state.role==='business'}">${icon('store')}<span><strong>Business / provider</strong><small>Offer services, sell products, or do both.</small></span></button></div><div id="offeringFields" ${state.role==='business'?'':'hidden'}><p class="field-label">What do you offer?</p><div class="offer-options" role="group" aria-label="Business offerings">${['services','products','both'].map(v=>`<button data-offering="${v}" aria-pressed="${state.offering===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div><p class="sheet-caption">Services and products share one business account.</p></div><button class="primary-button sheet-full" id="continueAccount">Preview this journey</button><p class="preview-note">Account-flow preview only. Sign-in and registration are not connected. No personal information is collected or account created.</p>`);
+  show(`${state.intent==='service'||state.intent==='problem'?'<button class="back-button" id="backToIntent">Back to your request</button>':''}<h2>${returning?'Welcome back.':'Make yourself at home.'}</h2><p class="intro">${escapeHTML(context)}</p><div class="account-tabs" role="group" aria-label="Account access"><button data-mode="register">Create account</button><button data-mode="signin">Sign in</button></div><p class="field-label">${returning?'Preview your workspace':'How will you use Contigoo?'}</p><div class="sheet-options"><button class="option" data-role="customer" aria-pressed="${state.role==='customer'}">${photo("customer","option-photo")}<span><strong>Customer</strong><small>Get help at home and shop for products.</small></span></button><button class="option" data-role="business" aria-pressed="${state.role==='business'}">${photo("business","option-photo")}<span><strong>Business / provider</strong><small>Offer services, sell products, or do both.</small></span></button></div><div id="offeringFields" ${state.role==='business'?'':'hidden'}><p class="field-label">What do you offer?</p><div class="offer-options" role="group" aria-label="Business offerings">${['services','products','both'].map(v=>`<button data-offering="${v}" aria-pressed="${state.offering===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div><p class="sheet-caption">Services and products share one business account.</p></div><button class="primary-button sheet-full" id="continueAccount">Preview this journey</button><p class="preview-note">Account-flow preview only. Sign-in and registration are not connected. No personal information is collected or account created.</p>`);
   $('#backToIntent')?.addEventListener('click',()=>state.intent==='service'?openCategory(state.selectedCategory.id):openProblem());
   sheet.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{state.authMode=b.dataset.mode;openJourneyPreview();}));
   sheet.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>{state.role=b.dataset.role;sheet.querySelectorAll('[data-role]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#offeringFields').hidden=state.role!=='business';}));
@@ -299,21 +325,94 @@ function openJourneyPreview(){
   activeView='journey';
   const business=state.role==='business';
   const next=business?(state.offering==='both'?'Your business profile, services and product catalogue will share one workspace.':state.offering==='services'?'Your business profile and service listings will live in one workspace.':'Your business profile and product catalogue will live in one workspace.'):(state.intent==='service'?t(state.authMode==='signin'?'After signing in, you would continue your {category} request.':'After creating an account, you would continue your {category} request.',{category:language==='ar'?t(state.selectedCategory.name):state.selectedCategory.name.toLowerCase()}):state.intent==='problem'?(state.authMode==='signin'?'After signing in, you would continue with the problem you described.':'After creating an account, you would continue with the problem you described.'):(state.authMode==='signin'?'After signing in, you would be able to manage service requests and product orders.':'After creating an account, you would be able to manage service requests and product orders.'));
-  show(`<div class="preview-complete"><button class="back-button" id="backToAccount">Back to account options</button><p class="eyebrow">${state.authMode==='signin'?'Sign-in preview':'Registration preview'}</p><span class="sheet-icon">${icon(business?'store':'home')}</span><h2>${business?'One business. More possibilities.':'Your home, in good hands.'}</h2><p class="intro">${escapeHTML(next)}</p><p class="preview-note">This is the end of this design-preview journey. No account, booking, product listing or order has been created.</p><button class="primary-button sheet-full" id="backHome">Back to exploring</button></div>`);
+  show(`<div class="preview-complete"><button class="back-button" id="backToAccount">Back to account options</button><p class="eyebrow">${state.authMode==='signin'?'Sign-in preview':'Registration preview'}</p>${photo(business?"business":"customer","sheet-photo")}<h2>${business?'One business. More possibilities.':'Your home, in good hands.'}</h2><p class="intro">${escapeHTML(next)}</p><p class="preview-note">This is the end of this design-preview journey. No account, booking, product listing or order has been created.</p><button class="primary-button sheet-full" id="backHome">Back to exploring</button></div>`);
   $('#backToAccount').addEventListener('click',openAccount);
   $('#backHome').addEventListener('click',close);
 }
-function goServices(){document.getElementById('services').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});$('#serviceSearch').focus({preventScroll:true});}
+function goServices(){
+  if(guideStep==='findService'){startGuide('search');return;}
+  document.getElementById('services').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  $('#serviceSearch').focus({preventScroll:true});
+}
+const visitGuide = $('#visitGuide');
+const guideTip = $('#guideTip');
+const guideTipText = $('#guideTipText');
+const guideKey = 'contigoo.interactiveGuideSeen';
+const guideSteps = {
+  findService: {target:'#findHelp', message:'Tap Find a service to see the kinds of help available for your home.'},
+  search: {target:'#serviceSearch', anchor:'.search-wrap', message:'Search for what needs fixing, or choose a service below.'},
+  joinBusiness: {target:'#joinBusiness', message:'Tap Grow your business to see how to offer services, sell products, or do both.'},
+  businessAccount: {target:'[data-mode="register"]', anchor:'.account-tabs', message:'Choose what you offer, then create your business account. Already have one? Select Sign in.'},
+};
+let guideStep;
+let guideTarget;
+function clearGuideTarget(){
+  guideTarget?.classList.remove('guided-control');
+  guideTarget?.removeAttribute('aria-describedby');
+  guideTarget=undefined;
+  guideTip.hidden=true;
+}
+function updateGuideTip(){
+  if(guideStep)guideTipText.textContent=t(guideSteps[guideStep].message);
+}
+function pointToGuideControl(focus=false){
+  clearGuideTarget();
+  const {target,anchor}=guideSteps[guideStep];
+  guideTarget=$(target);
+  if(!guideTarget)return;
+  const host=anchor?$(anchor):guideTarget;
+  host.after(guideTip);
+  updateGuideTip();
+  guideTip.hidden=false;
+  guideTarget.classList.add('guided-control');
+  guideTarget.setAttribute('aria-describedby','guideTipText');
+  if(focus){
+    guideTarget.scrollIntoView({block:'center',behavior:'instant'});
+    guideTarget.focus({preventScroll:true});
+  }
+}
+function startGuide(step){
+  visitGuide.hidden=true;
+  guideStep=step;
+  pointToGuideControl(true);
+}
+function dismissGuide(){
+  visitGuide.hidden=true;
+  clearGuideTarget();
+  guideStep=undefined;
+}
+function closeGuide(){
+  const target=guideTarget||$('#findHelp');
+  dismissGuide();
+  target.focus({preventScroll:true});
+}
+$('#dismissGuide').addEventListener('click',closeGuide);
+$('#dismissTip').addEventListener('click',closeGuide);
+$('#guideServices').addEventListener('click',()=>startGuide('findService'));
+$('#guideBusiness').addEventListener('click',()=>startGuide('joinBusiness'));
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&(event.target===guideTarget||guideTip.contains(event.target)||visitGuide.contains(event.target))){
+    event.preventDefault();closeGuide();
+  }
+});
+sheet.addEventListener('click',event=>{
+  if(guideStep==='businessAccount'&&event.target.closest('[data-mode],#continueAccount'))dismissGuide();
+},true);
 $('#locationButton').addEventListener('click',openLocation);
 $('#findHelp').addEventListener('click',goServices);
+$('#browseServices').addEventListener('click',goServices);
+$('#everydayGrid').addEventListener('click',event=>{
+  const shortcut=event.target.closest('[data-issue]');
+  if(shortcut)openCategory(shortcut.dataset.issue);
+});
 $('#navServices').addEventListener('click',goServices);
 $('#navHome').addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
 $('#navBusiness').addEventListener('click',openBusiness);
 $('#joinBusiness').addEventListener('click',openBusiness);
 $('#navAccount').addEventListener('click',()=>{state.intent='account';state.selectedCategory=null;state.role='customer';openAccount();});
 $('#describeProblem').addEventListener('click',openProblem);
-$('#serviceSearch').addEventListener('input',e=>{state.query=e.target.value;renderCategories();});
-$('#categoryGrid').addEventListener('click',e=>{const button=e.target.closest('[data-category]');if(button)openCategory(button.dataset.category);});
+$('#serviceSearch').addEventListener('input',e=>{if(guideStep==='search')dismissGuide();state.query=e.target.value;renderCategories();});
+$('#categoryGrid').addEventListener('click',e=>{const button=e.target.closest('[data-category]');if(button){if(guideStep==='search')dismissGuide();openCategory(button.dataset.category);}});
 $('#allCategories').addEventListener('click',()=>{state.expanded=!state.expanded;renderCategories();});
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{state.filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});renderCategories();}));
 $('#clearSearch').addEventListener('click',()=>{state.query='';state.filter='all';$('#serviceSearch').value='';document.querySelector('[data-filter="all"]').click();$('#serviceSearch').focus();});
@@ -326,3 +425,15 @@ $('#languageMode').addEventListener('click',event=>{
 });
 window.addEventListener('languagechange',()=>{if(languageMode==='auto')applyLanguage();});
 paintIcons();applyLanguage();
+function showGuideOnFirstVisit(){
+  for(const name of ['localStorage','sessionStorage']){
+    try{
+      const storage=window[name];
+      if(storage.getItem(guideKey)==='1')return;
+      storage.setItem(guideKey,'1');
+      visitGuide.hidden=false;
+      return;
+    }catch{}
+  }
+}
+showGuideOnFirstVisit();

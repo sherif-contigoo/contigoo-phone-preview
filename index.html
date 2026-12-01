@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f5faf8">
   <meta name="description" content="Contigoo — a little help for everything at home.">
   <title>Contigoo · Feel at home</title>
-  <link rel="stylesheet" href="styles.css?v=c053a26d4f51ce29">
-  <script src="app.js?v=73b683909d9f3985" defer></script>
+  <link rel="stylesheet" href="styles.css?v=abb6aa783a23f2b0">
+  <script src="app.js?v=8eac3d0d4d9bd475" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to services</a>
@@ -29,38 +29,42 @@
   </header>
 
   <main id="main">
+    <aside class="visit-guide" id="visitGuide" aria-labelledby="visitGuideTitle" hidden>
+      <div>
+        <h2 id="visitGuideTitle">New to Contigoo?</h2>
+        <p>What brings you here?</p>
+      </div>
+      <div class="visit-actions">
+        <button type="button" class="primary-button" id="guideServices">I need a service</button>
+        <button type="button" class="secondary-button" id="guideBusiness">I’m a business owner</button>
+        <button type="button" class="text-button" id="dismissGuide">Skip guide</button>
+      </div>
+    </aside>
+    <aside class="guide-tip" id="guideTip" aria-label="Getting started" hidden>
+      <p id="guideTipText" role="status"></p>
+      <button type="button" class="text-button" id="dismissTip">Skip guide</button>
+    </aside>
     <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-copy"><p class="eyebrow"><span class="tiny-spark" aria-hidden="true">✦</span> TAKE CARE OF YOUR HAPPY PLACE</p>
-        <h1 id="heroTitle">Home needs a hand?<br><span>We’re here to help.</span></h1>
-        <p class="hero-description">From a leaky tap to a fresh start.<br class="mobile-break"> Find the right help for your home.</p>
+      <div class="hero-copy">
+        <h1 id="heroTitle">Home needs a hand?</h1>
         <button class="primary-button" id="findHelp">Find a service <span data-icon="search"></span></button>
-        <div class="hero-footnote"><span data-icon="heart"></span> Made for the homes we love.</div>
       </div>
-      <div class="home-art" aria-hidden="true">
-        <svg viewBox="0 0 430 340" xmlns="http://www.w3.org/2000/svg">
-          <defs><linearGradient id="wall" x2="0.8" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#e7eadd"/></linearGradient><linearGradient id="roof" x2="1" y2="1"><stop stop-color="#ef9c79"/><stop offset="1" stop-color="#ce705b"/></linearGradient></defs>
-          <circle cx="219" cy="159" r="136" fill="#d7e9cc"/><circle cx="326" cy="66" r="23" fill="#f8ce70"/>
-          <path d="M39 100h47m-24-24v48M361 160h27m-14-14v28" stroke="#88b39d" stroke-width="3" stroke-linecap="round"/>
-          <ellipse cx="218" cy="302" rx="160" ry="17" fill="#c3d7bd"/>
-          <path d="M113 156 213 76 315 156v136H113Z" fill="url(#wall)" stroke="#dbdfd0" stroke-width="2"/>
-          <path d="m96 160 117-96 119 96-14 17-105-83-103 83Z" fill="url(#roof)"/>
-          <path d="M265 107V64h24v63" fill="#e9b38d"/><path d="M261 62h32v9h-32z" fill="#f6d3aa"/>
-          <path d="M191 291v-74a24 24 0 0 1 48 0v74" fill="#236759"/>
-          <path d="M202 280v-61a13 13 0 0 1 26 0v61" fill="#367c68"/><circle cx="228" cy="249" r="3" fill="#f5d282"/>
-          <rect x="132" y="173" width="42" height="49" rx="6" fill="#9ec6c3" stroke="#fff" stroke-width="6"/><path d="M153 173v49m-21-25h42" stroke="#fff" stroke-width="4"/>
-          <rect x="255" y="173" width="42" height="49" rx="6" fill="#9ec6c3" stroke="#fff" stroke-width="6"/><path d="M276 173v49m-21-25h42" stroke="#fff" stroke-width="4"/>
-          <circle cx="214" cy="141" r="19" fill="#9ec6c3" stroke="#fff" stroke-width="6"/><path d="M214 124v34m-17-17h34" stroke="#fff" stroke-width="3"/>
-          <rect x="123" y="228" width="61" height="12" rx="4" fill="#d88c69"/><path d="M130 228c-8-17 8-22 12-6 0-26 23-24 17 2 8-19 25-12 18 4" fill="#4c8a62"/>
-          <rect x="248" y="228" width="58" height="12" rx="4" fill="#d88c69"/><path d="M252 227c-6-20 14-22 16-5 1-24 21-22 18 1 10-18 23-8 15 4" fill="#4c8a62"/>
-          <path d="M185 293h59l15 18h-90z" fill="#f8f8ed"/>
-          <path d="M78 290v-58m0 29c-28-3-34-19-29-27 20-5 28 10 29 27m0-8c23-6 29-23 20-32-17 2-22 15-20 32" stroke="#377458" stroke-width="5" fill="#5f9770"/>
-          <path d="M57 275h40l-6 28H63z" fill="#e8ac80"/>
-          <path d="M347 292v-76" stroke="#377458" stroke-width="5"/><ellipse cx="345" cy="208" rx="25" ry="35" fill="#80a573"/><ellipse cx="329" cy="231" rx="20" ry="27" fill="#6b9868"/><ellipse cx="361" cy="237" rx="19" ry="26" fill="#5f8d60"/>
-          <path d="M328 279h39l-6 24h-27z" fill="#e8ac80"/>
-        </svg>
-        <div class="art-badge badge-tool"><span data-icon="tool"></span><span>Little fixes.<br><b>Big relief.</b></span></div>
-        <div class="art-badge badge-heart"><span data-icon="heart"></span></div>
+      <img class="home-photo" src="home-repair.webp?v=5b90cbda121e6241" width="960" height="640" alt="" fetchpriority="high">
+    </section>
+
+    <section class="everyday-help" aria-labelledby="everydayHelpTitle">
+      <h2 id="everydayHelpTitle">What’s happening at home?</h2>
+      <div class="everyday-grid" id="everydayGrid">
+        <button type="button" class="everyday-card" data-issue="plumbing">
+          <img src="leaking-tap.webp?v=17700d92978429cd" width="640" height="426" alt="">
+          <span>Something’s leaking</span>
+        </button>
+        <button type="button" class="everyday-card" data-issue="ac">
+          <img src="ac-remote.webp?v=31c8eaa737eac2f8" width="640" height="426" alt="">
+          <span>The room won’t cool down</span>
+        </button>
       </div>
+      <button type="button" class="text-button browse-services" id="browseServices">Browse all services</button>
     </section>
 
     <section class="services" id="services" aria-labelledby="servicesTitle">
@@ -74,9 +78,9 @@
       <p class="catalogue-note">Find what your home needs. Service availability will depend on your area.</p>
     </section>
 
-    <section class="need-help" aria-labelledby="notSureTitle"><div class="help-icon" data-icon="message"></div><div><h3 id="notSureTitle">Not sure where to start?</h3><p>Tell us what needs fixing. We’ll help you describe it.</p></div><button class="secondary-button" id="describeProblem">Describe the problem</button></section>
+    <section class="need-help" aria-labelledby="notSureTitle"><img class="help-photo" src="describe-repair.webp?v=70ddd41be33c7642" width="640" height="426" alt="" loading="lazy"><div><h3 id="notSureTitle">Not sure where to start?</h3><p>Tell us what needs fixing. We’ll help you describe it.</p></div><button class="secondary-button" id="describeProblem">Describe the problem</button></section>
 
-    <section class="business-card" aria-labelledby="businessTitle"><div class="business-copy"><p class="eyebrow">YOUR SKILLS. YOUR SHOP. YOUR OPPORTUNITY.</p><h2 id="businessTitle">Make yourself<br>at home on Contigoo.</h2><p>Offer services, sell products, or do both.<br>One business account. Your next chapter.</p><button class="dark-button" id="joinBusiness">Grow your business <span data-icon="store"></span></button></div><div class="business-art" aria-hidden="true"><span class="business-circle"><span data-icon="store"></span></span><span class="business-small" data-icon="tool"></span><span class="business-spark">✦</span></div></section>
+    <section class="business-card" aria-labelledby="businessTitle"><div class="business-copy"><p class="eyebrow">YOUR SKILLS. YOUR SHOP. YOUR OPPORTUNITY.</p><h2 id="businessTitle">Make yourself<br>at home on Contigoo.</h2><p>Offer services, sell products, or do both.<br>One business account. Your next chapter.</p><button class="dark-button" id="joinBusiness">Grow your business <span data-icon="store"></span></button></div><img class="business-photo" src="business.webp?v=9a23ec9990df8ed9" width="640" height="426" alt="" loading="lazy"></section>
     <footer class="page-footer"><span class="brand footer-brand">contigoo</span><span>A little help. A happier home.</span><small>Interactive design preview · No bookings or accounts are created.</small></footer>
   </main>
 
