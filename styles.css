@@ -288,3 +288,8 @@ dialog{border:1px solid #dce6df;border-radius:25px;padding:32px;max-width:460px;
   .request-actions button{flex:1;min-width:120px}
   .admin-tabs button{padding-inline:11px}
 }
+
+@media (min-width: 541px) {
+  .bottom-nav { left: 0; transform: none; width: 100%; border-left: 0; border-right: 0; border-radius: 0; padding: 8px 24px calc(8px + env(safe-area-inset-bottom)); }
+  .nav-item { min-height: 56px; flex-direction: row; gap: 10px; font-size: 15px; }
+}
