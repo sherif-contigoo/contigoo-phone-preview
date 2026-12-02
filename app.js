@@ -115,6 +115,8 @@ const arabic = {
   'Admin sign in':'دخول المسؤول',
   'Username':'اسم المستخدم',
   'Password':'كلمة المرور',
+  'Type your admin username':'اكتب اسم مستخدم المسؤول',
+  'Enter your admin password':'أدخل كلمة مرور المسؤول',
   'Sign in is not connected in this preview.':'تسجيل الدخول غير متصل في هذه المعاينة.',
   'Open sample admin dashboard':'افتح لوحة الإدارة التجريبية',
   'Sample data · local preview only':'بيانات تجريبية · معاينة محلية فقط',
@@ -392,7 +394,7 @@ function openCustomerRequests(){
 }
 function openAdminSignIn(){
   activeView='adminSignIn';
-  show(`<button class="back-button" id="adminBack">Back to account options</button><span class="admin-mark">${icon('shield')}</span><h2>Business admin sign in</h2><p class="intro">Private workspace for the one Contigoo business. Manage services, clients, service requests and transaction records.</p><form id="adminLoginForm"><label class="field-label" for="adminUsername">Username</label><input class="field" id="adminUsername" autocomplete="username"><label class="field-label" for="adminPassword">Password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password"><button class="primary-button sheet-full" type="submit">Sign in</button></form><p class="preview-note">Authentication and server access are not connected in this static preview. No credentials are stored or checked here.</p><button class="secondary-button sheet-full" id="openAdminPreview">Open sample admin dashboard</button>`);
+  show(`<button class="back-button" id="adminBack">Back to account options</button><span class="admin-mark">${icon('shield')}</span><h2>Business admin sign in</h2><p class="intro">Private workspace for the one Contigoo business. Manage services, clients, service requests and transaction records.</p><form id="adminLoginForm"><label class="field-label" for="adminUsername">Username</label><input class="field" id="adminUsername" autocomplete="username" placeholder="${t('Type your admin username')}"><label class="field-label" for="adminPassword">Password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" placeholder="${t('Enter your admin password')}"><button class="primary-button sheet-full" type="submit">Sign in</button></form><p class="preview-note">Authentication and server access are not connected in this static preview. No credentials are stored or checked here.</p><button class="secondary-button sheet-full" id="openAdminPreview">Open sample admin dashboard</button>`);
   $('#adminBack').addEventListener('click',openAccount);
   $('#adminLoginForm').addEventListener('submit',e=>{e.preventDefault();toast('Sign in is not connected in this preview.');});
   $('#openAdminPreview').addEventListener('click',()=>openAdminDashboard('overview'));
