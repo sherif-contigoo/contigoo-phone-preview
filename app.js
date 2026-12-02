@@ -1,6 +1,6 @@
 'use strict';
 
-// Local design preview. No API calls, account creation, or booking submission.
+// Interactive browser-local demo. No server API or real booking submission.
 const paths = {
   pin:'<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   chevron:'<path d="m7 10 5 5 5-5"/>',
@@ -234,6 +234,9 @@ const arabic = {
   ,'Download my demo data':'تنزيل بياناتي التجريبية','Delete this demo account':'حذف هذا الحساب التجريبي'
   ,'Delete this demo account and its requests from this browser?':'هل تريد حذف هذا الحساب وطلباته التجريبية من هذا المتصفح؟'
   ,'Demo account deleted.':'تم حذف الحساب التجريبي.'
+  ,'Choose the exact service you need.':'اختر الخدمة المحددة التي تحتاجها.'
+  ,'Specific service':'الخدمة المحددة'
+  ,'Select a service in this category':'اختر خدمة من هذا القسم'
 };
 const arabicCatalogue = {
   plumbing:['السباكة',['إصلاح تسريب الحنفيات والمواسير','تسليك الأحواض والصرف','تركيبات الحمام'],'حنفية حنفيات حنفية تسريب مواسير صرف سباك مطبخ حمام'],
@@ -319,6 +322,7 @@ function applyLanguage(){
     const draftCustomerName=$('#customerName')?.value;
     const draftCustomerPassword=$('#customerPassword')?.value;
     const draftDemoCategory=$('#demoCategory')?.value;
+    const draftDemoService=$('#demoService')?.value;
     const draftDemoArea=$('#demoArea')?.value;
     const draftDemoDescription=$('#demoDescription')?.value;
     const draftProfileName=$('#profileName')?.value;
@@ -340,7 +344,8 @@ function applyLanguage(){
     if(draftCustomerEmail!==undefined&&$('#customerEmail'))$('#customerEmail').value=draftCustomerEmail;
     if(draftCustomerName!==undefined&&$('#customerName'))$('#customerName').value=draftCustomerName;
     if(draftCustomerPassword!==undefined&&$('#customerPassword'))$('#customerPassword').value=draftCustomerPassword;
-    if(draftDemoCategory!==undefined&&$('#demoCategory'))$('#demoCategory').value=draftDemoCategory;
+    if(draftDemoCategory!==undefined&&$('#demoCategory')){$('#demoCategory').value=draftDemoCategory;$('#demoCategory').dispatchEvent(new Event('change'));}
+    if(draftDemoService!==undefined&&$('#demoService')){$('#demoService').value=draftDemoService;$('#demoService').dispatchEvent(new Event('change'));}
     if(draftDemoArea!==undefined&&$('#demoArea'))$('#demoArea').value=draftDemoArea;
     if(draftDemoDescription!==undefined&&$('#demoDescription'))$('#demoDescription').value=draftDemoDescription;
     if(draftProfileName!==undefined&&$('#profileName'))$('#profileName').value=draftProfileName;
@@ -348,7 +353,7 @@ function applyLanguage(){
   }
 }
 
-const state={filter:'all',query:'',expanded:false,location:'',intent:'account',selectedCategory:null,problem:''};
+const state={filter:'all',query:'',expanded:false,location:'',intent:'account',selectedCategory:null,selectedServiceIndex:'',problem:''};
 const demoKey='contigoo.customerDemo.v1';
 const demoSessionKey='contigoo.customerDemo.current';
 let demo={accounts:[],requests:[],services:Object.fromEntries(categories.map(category=>[category.id,{active:true,price:''}])),transactions:[]};
@@ -356,13 +361,14 @@ try{
   const saved=JSON.parse(localStorage.getItem(demoKey)||'null');
   if(saved&&Array.isArray(saved.accounts)&&Array.isArray(saved.requests)&&saved.services&&Array.isArray(saved.transactions))demo=saved;
 }catch{}
+demo.nextReference=Math.max(Number(demo.nextReference)||1001,1001,...demo.requests.map(item=>(Number(String(item.reference||'').replace(/^D-/,''))||1000)+1));
 let currentEmail='';
 try{currentEmail=localStorage.getItem(demoSessionKey)||'';}catch{}
 state.location=demo.accounts.find(account=>account.email===currentEmail)?.area||'';
 function saveDemo(){try{localStorage.setItem(demoKey,JSON.stringify(demo));localStorage.setItem(demoSessionKey,currentEmail);return true;}catch{return false;}}
 function currentCustomer(){return demo.accounts.find(account=>account.email===currentEmail)||null;}
 function demoService(id){return demo.services[id]||{active:true,price:''};}
-function demoReference(){return 'D-'+String(1001+demo.requests.length);}
+function demoReference(){return 'D-'+String(demo.nextReference++);}
 function demoId(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2);}
 async function passwordHash(password,salt){
   const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
@@ -418,9 +424,10 @@ function openLocation(){
 function openCategory(id){
   activeView='category';
   const category=categories.find(c=>c.id===id);if(!category)return;
-  state.selectedCategory=category;state.intent='service';
+  state.selectedCategory=category;state.selectedServiceIndex='';state.intent='service';
   const service=demoService(id);
-  show(`${photo(categoryPhoto[category.id]||category.id,"sheet-photo")}<h2>${category.name}</h2><p class="intro">A little attention makes a big difference. Explore help with:</p><ul class="service-list">${category.items.map(item=>`<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul>${service.price?`<p class="sheet-caption">${t('Demo price')}: ${escapeHTML(service.price)} EGP</p>`:''}<button class="primary-button sheet-full" id="requestService" ${service.active?'':'disabled'}>${service.active?`${t('Request help')} ${icon('tool')}`:t('Paused in this demo')}</button><p class="preview-note">${t('Demo data stays in this browser only. No real service request is sent.')}</p>`);
+  show(`${photo(categoryPhoto[category.id]||category.id,"sheet-photo")}<h2>${category.name}</h2><p class="intro">${t('Choose the exact service you need.')}</p><ul class="service-list">${category.items.map((item,index)=>`<li><button type="button" class="service-option" data-service-index="${index}" ${service.active?'':'disabled'}>${icon('check')}<span>${t(item)}</span></button></li>`).join('')}</ul>${service.price?`<p class="sheet-caption">${t('Demo price')}: ${escapeHTML(service.price)} EGP</p>`:''}<button class="primary-button sheet-full" id="requestService" ${service.active?'':'disabled'}>${service.active?`${t('Request help')} ${icon('tool')}`:t('Paused in this demo')}</button><p class="preview-note">${t('Demo data stays in this browser only. No real service request is sent.')}</p>`);
+  sheet.querySelectorAll('[data-service-index]').forEach(button=>button.addEventListener('click',()=>{state.selectedServiceIndex=button.dataset.serviceIndex;currentCustomer()?openRequestForm():openAccount();}));
   $('#requestService').addEventListener('click',()=>currentCustomer()?openRequestForm():openAccount());
 }
 function openProblem(){
@@ -477,7 +484,7 @@ function openCustomerRequests(){
   const customer=currentCustomer();
   if(!customer){show(`<h2>My service requests</h2><p class="intro">Sign in to follow your service requests and see updates from Contigoo.</p><button class="primary-button sheet-full" id="requestsSignIn">Customer sign in</button><p class="preview-note">${t('Demo accounts and requests stay in this browser only.')}</p>`);$('#requestsSignIn').addEventListener('click',()=>openCustomerAccount('login'));return;}
   const requests=demo.requests.filter(item=>item.customerId===customer.id).reverse();
-  show(`<button class="back-button" id="requestsBack">${t('Account')}</button><h2>${t('My service requests')}</h2><p class="intro">${escapeHTML(customer.name)} · ${requests.length} ${t('requests')}</p><div class="admin-requests">${requests.length?requests.map(item=>`<article class="admin-request"><div><strong>${escapeHTML(item.reference)} · ${t(categories.find(category=>category.id===item.category)?.name||item.category)}</strong><span>${escapeHTML(item.area)}</span><small>${escapeHTML(item.description)}</small><small>${new Date(item.createdAt).toLocaleDateString(language==='ar'?'ar-EG':'en-GB')}</small></div><span class="request-state">${t(item.status)}</span><small>${t('Payment record')}: ${t(demo.transactions.find(transaction=>transaction.requestId===item.id)?.status||'Unrecorded')}</small></article>`).join(''):`<p class="sheet-caption">${t('No requests yet. Choose a service to begin.')}</p>`}</div><button class="primary-button sheet-full" id="newRequest">${t('New service request')}</button><p class="preview-note">${t('Demo data stays in this browser only. No real service request is sent.')}</p>`);
+  show(`<button class="back-button" id="requestsBack">${t('Account')}</button><h2>${t('My service requests')}</h2><p class="intro">${escapeHTML(customer.name)} · ${requests.length} ${t('requests')}</p><div class="admin-requests">${requests.length?requests.map(item=>`<article class="admin-request"><div><strong>${escapeHTML(item.reference)} · ${escapeHTML(t(item.serviceName||categories.find(category=>category.id===item.category)?.name||item.category))}</strong><span>${escapeHTML(item.area)}</span><small>${escapeHTML(item.description)}</small><small>${new Date(item.createdAt).toLocaleDateString(language==='ar'?'ar-EG':'en-GB')}</small></div><span class="request-state">${t(item.status)}</span><small>${t('Payment record')}: ${t(demo.transactions.find(transaction=>transaction.requestId===item.id)?.status||'Unrecorded')}</small></article>`).join(''):`<p class="sheet-caption">${t('No requests yet. Choose a service to begin.')}</p>`}</div><button class="primary-button sheet-full" id="newRequest">${t('New service request')}</button><p class="preview-note">${t('Demo data stays in this browser only. No real service request is sent.')}</p>`);
   $('#requestsBack').addEventListener('click',openAccount);$('#newRequest').addEventListener('click',()=>{state.intent='account';openRequestForm();});
 }
 function openCustomerProfile(){
@@ -488,8 +495,12 @@ function openCustomerProfile(){
 function openRequestForm(){
   activeView='requestForm';const customer=currentCustomer();if(!customer)return openAccount();
   const chosen=state.selectedCategory?.id||'';
-  show(`<button class="back-button" id="requestBack">${t('Account')}</button><h2>${t('New service request')}</h2><p class="intro">${t('Choose a category and describe the problem.')}</p><form id="demoRequestForm"><label class="field-label" for="demoCategory">${t('Service catalogue')}</label><select class="field" id="demoCategory" required><option value="">${t('Choose a service')}</option>${categories.map(category=>`<option value="${category.id}" ${category.id===chosen?'selected':''} ${demoService(category.id).active?'':'disabled'}>${t(category.name)}${demoService(category.id).active?'':` — ${t('Paused')}`}</option>`).join('')}</select><label class="field-label" for="demoArea">${t('City or neighbourhood')}</label><input class="field" id="demoArea" minlength="2" maxlength="100" required value="${escapeHTML(state.location||customer.area||'')}"><label class="field-label" for="demoDescription">${t('Describe the problem')}</label><textarea class="field" id="demoDescription" minlength="8" maxlength="2000" required>${escapeHTML(state.problem)}</textarea><button class="primary-button sheet-full">${t('Save demo request')}</button></form><p class="preview-note">${t('Demo data stays in this browser only. No real service request is sent.')}</p>`);
-  $('#requestBack').addEventListener('click',openAccount);$('#demoRequestForm').addEventListener('submit',event=>{event.preventDefault();const category=$('#demoCategory').value;if(!demoService(category).active)return toast('This service is paused in the demo.');const item={id:demoId(),reference:demoReference(),customerId:customer.id,category,area:$('#demoArea').value.trim(),description:$('#demoDescription').value.trim(),status:'New',createdAt:new Date().toISOString()};demo.requests.push(item);state.intent='account';state.problem='';state.selectedCategory=null;state.location=item.area;saveDemo();$('#locationLabel').textContent=item.area;openCustomerRequests();toast('Demo request saved.');});
+  show(`<button class="back-button" id="requestBack">${t('Account')}</button><h2>${t('New service request')}</h2><p class="intro">${t('Choose a category and describe the problem.')}</p><form id="demoRequestForm"><label class="field-label" for="demoCategory">${t('Service catalogue')}</label><select class="field" id="demoCategory" required><option value="">${t('Choose a service')}</option>${categories.map(category=>`<option value="${category.id}" ${category.id===chosen?'selected':''} ${demoService(category.id).active?'':'disabled'}>${t(category.name)}${demoService(category.id).active?'':` — ${t('Paused')}`}</option>`).join('')}</select><label class="field-label" for="demoService">${t('Specific service')}</label><select class="field" id="demoService" required></select><label class="field-label" for="demoArea">${t('City or neighbourhood')}</label><input class="field" id="demoArea" minlength="2" maxlength="100" required value="${escapeHTML(state.location||customer.area||'')}"><label class="field-label" for="demoDescription">${t('Describe the problem')}</label><textarea class="field" id="demoDescription" minlength="8" maxlength="2000" required>${escapeHTML(state.problem)}</textarea><button class="primary-button sheet-full">${t('Save demo request')}</button></form><p class="preview-note">${t('Demo data stays in this browser only. No real service request is sent.')}</p>`);
+  const populateServices=()=>{const category=categories.find(item=>item.id===$('#demoCategory').value);$('#demoService').innerHTML=`<option value="">${t('Select a service in this category')}</option>${category?category.items.map((item,index)=>`<option value="${index}">${t(item)}</option>`).join(''):''}`;$('#demoService').value=category?.id===chosen?state.selectedServiceIndex:'';};
+  populateServices();
+  $('#demoCategory').addEventListener('change',()=>{state.selectedServiceIndex='';populateServices();});
+  $('#demoService').addEventListener('change',()=>{state.selectedServiceIndex=$('#demoService').value;});
+  $('#requestBack').addEventListener('click',openAccount);$('#demoRequestForm').addEventListener('submit',event=>{event.preventDefault();const category=categories.find(item=>item.id===$('#demoCategory').value);const serviceIndex=Number($('#demoService').value);if(!category||!demoService(category.id).active||!Number.isInteger(serviceIndex)||!category.items[serviceIndex])return toast('This service is paused in the demo.');const item={id:demoId(),reference:demoReference(),customerId:customer.id,category:category.id,serviceName:category.items[serviceIndex],area:$('#demoArea').value.trim(),description:$('#demoDescription').value.trim(),status:'New',createdAt:new Date().toISOString()};demo.requests.push(item);state.intent='account';state.problem='';state.selectedCategory=null;state.selectedServiceIndex='';state.location=item.area;saveDemo();$('#locationLabel').textContent=item.area;openCustomerRequests();toast('Demo request saved.');});
 }
 function openAdminSignIn(){
   activeView='adminSignIn';
@@ -517,7 +528,7 @@ function openAdminDashboard(section='overview'){
   $('#demoTransactionForm')?.addEventListener('submit',event=>{event.preventDefault();demo.transactions.push({id:demoId(),requestId:$('#transactionRequest').value,amount:$('#transactionAmount').value,status:$('#transactionStatus').value,note:$('#transactionNote').value.trim(),createdAt:new Date().toISOString()});saveDemo();openAdminDashboard('transactions');toast('Transaction recorded in demo.');});
 }
 function adminRequestRows(){
-  return `<div class="admin-requests">${demo.requests.length?demo.requests.slice().reverse().map(item=>{const customer=demo.accounts.find(account=>account.id===item.customerId);return `<article class="admin-request"><div><strong>${escapeHTML(item.reference)}</strong><span>${t(categories.find(category=>category.id===item.category)?.name||item.category)} · ${escapeHTML(customer?.name||'')}</span><small>${escapeHTML(item.area)} · ${escapeHTML(item.description)}</small></div><label class="demo-status-label">${t('Status')}<select data-request-status="${item.id}">${['New','Scheduled','In progress','Complete','Cancelled'].map(status=>`<option value="${status}" ${item.status===status?'selected':''}>${t(status)}</option>`).join('')}</select></label></article>`;}).join(''):`<p class="sheet-caption">${t('No demo requests yet.')}</p>`}</div>`;
+  return `<div class="admin-requests">${demo.requests.length?demo.requests.slice().reverse().map(item=>{const customer=demo.accounts.find(account=>account.id===item.customerId);return `<article class="admin-request"><div><strong>${escapeHTML(item.reference)}</strong><span>${escapeHTML(t(item.serviceName||categories.find(category=>category.id===item.category)?.name||item.category))} · ${escapeHTML(customer?.name||'')}</span><small>${escapeHTML(item.area)} · ${escapeHTML(item.description)}</small></div><label class="demo-status-label">${t('Status')}<select data-request-status="${item.id}">${['New','Scheduled','In progress','Complete','Cancelled'].map(status=>`<option value="${status}" ${item.status===status?'selected':''}>${t(status)}</option>`).join('')}</select></label></article>`;}).join(''):`<p class="sheet-caption">${t('No demo requests yet.')}</p>`}</div>`;
 }
 function goServices(){
   if(guideStep==='findService'){startGuide('search');return;}
