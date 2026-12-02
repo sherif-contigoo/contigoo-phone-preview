@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Contigoo Demo",
+  "short_name": "Contigoo",
+  "description": "Interactive home services demo",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5faf8",
+  "theme_color": "#183e36",
+  "icons": [
+    {"src": "app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

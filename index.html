@@ -4,10 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5faf8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest?v=8f1df163162f8802">
+  <link rel="apple-touch-icon" href="app-icon-192.png?v=b390a188e9cfe22b">
   <meta name="description" content="Contigoo — a little help for everything at home.">
   <title>Contigoo · Feel at home</title>
-  <link rel="stylesheet" href="styles.css?v=6b93b33bd10b48e3">
-  <script src="app.js?v=755882e9334debac" defer></script>
+  <link rel="stylesheet" href="styles.css?v=d6f2be68d4e00f2b">
+  <script src="app.js?v=a50463ada47172ef" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to services</a>
@@ -79,12 +83,12 @@
 
     <section class="need-help" aria-labelledby="notSureTitle"><img class="help-photo" src="describe-repair.webp?v=70ddd41be33c7642" width="640" height="426" alt="" loading="lazy"><div><h3 id="notSureTitle">Not sure where to start?</h3><p>Tell us what needs fixing. We’ll help you describe it.</p></div><button class="secondary-button" id="describeProblem">Describe the problem</button></section>
 
-    <footer class="page-footer"><span class="brand footer-brand">contigoo</span><span>A little help. A happier home.</span><small>Interactive design preview · No bookings or accounts are created.</small></footer>
+    <footer class="page-footer"><span class="brand footer-brand">contigoo</span><span>A little help. A happier home.</span><small>Interactive demo · Data stays in this browser; no real bookings or payments.</small></footer>
   </main>
 
   <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item selected" id="navHome" aria-current="page"><span data-icon="home"></span><span>Home</span></button><button class="nav-item" id="navServices"><span data-icon="grid"></span><span>Services</span></button><button class="nav-item" id="navRequests"><span data-icon="message"></span><span>My requests</span></button><button class="nav-item" id="navAccount"><span data-icon="user"></span><span>Account</span></button></nav>
 
-  <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet-handle" aria-hidden="true"></div><button class="close-button" id="closeSheet" aria-label="Close dialog"><span data-icon="close"></span></button><div id="sheetContent"></div></dialog>
+  <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet-handle" aria-hidden="true"></div><button class="close-button" id="closeSheet" aria-label="Close dialog"><span data-icon="close"></span></button><div class="sheet-language" id="sheetLanguage" role="group" aria-label="Language"><button type="button" data-sheet-language="ar" lang="ar">العربية</button><button type="button" data-sheet-language="en" lang="en">English</button></div><div id="sheetContent"></div></dialog>
   <div class="toast" id="toast" role="status" hidden></div>
 </body>
 </html>

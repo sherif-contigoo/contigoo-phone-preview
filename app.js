@@ -207,6 +207,33 @@ const arabic = {
   'Browsing for {area}':'الخدمات في {area}',
   'Following your device language: {language}.':'اللغة حسب جهازك: {language}.',
   'Selected language: {language}.':'اللغة المختارة: {language}.'
+  ,'Demo price':'السعر التجريبي','Quote only':'السعر عند الطلب','Paused in this demo':'متوقفة في المعاينة'
+  ,'Demo data stays in this browser only. No real service request is sent.':'البيانات التجريبية محفوظة في هذا المتصفح فقط. لن يُرسل طلب خدمة حقيقي.'
+  ,'Demo accounts and requests stay in this browser only.':'الحسابات والطلبات التجريبية محفوظة في هذا المتصفح فقط.'
+  ,'Choose a service yourself in the next step. AI matching is not connected in this demo.':'اختر الخدمة بنفسك في الخطوة التالية. المطابقة بالذكاء الاصطناعي غير متصلة في هذه المعاينة.'
+  ,'Edit profile':'تعديل الملف الشخصي','Save your name and area.':'احفظ اسمك ومنطقتك.','New service request':'طلب خدمة جديد'
+  ,'Choose a category and describe the problem.':'اختر قسمًا ووصف المشكلة.','Interactive demo workspace.':'مساحة إدارة تجريبية تفاعلية.'
+  ,'Sign out':'تسجيل الخروج','Use a demo-only password. This account stays on this device.':'استخدم كلمة مرور تجريبية فقط. هذا الحساب يبقى على هذا الجهاز.'
+  ,'An account with this email already exists on this device.':'يوجد حساب بهذا البريد على هذا الجهاز.'
+  ,'Email or password is not correct for this demo account.':'البريد أو كلمة المرور غير صحيحين لهذا الحساب التجريبي.'
+  ,'Browser storage is unavailable. Try a normal browser window.':'تخزين المتصفح غير متاح. جرّب نافذة عادية.'
+  ,'requests':'طلبات','Payment record':'سجل الدفع','Unrecorded':'غير مسجل','Recorded':'مسجل','Settled':'تمت التسوية','Void':'ملغي'
+  ,'No requests yet. Choose a service to begin.':'لا توجد طلبات بعد. اختر خدمة لتبدأ.','Your name':'اسمك','Save changes':'حفظ التغييرات'
+  ,'Profile saved.':'تم حفظ الملف الشخصي.','Choose a service':'اختر خدمة','Save demo request':'حفظ الطلب التجريبي'
+  ,'This service is paused in the demo.':'هذه الخدمة متوقفة في المعاينة.','Demo request saved.':'تم حفظ الطلب التجريبي.'
+  ,'Open demo admin':'افتح لوحة الإدارة التجريبية'
+  ,'Demo admin access does not check or store credentials. Use the protected web app for real authentication.':'دخول الإدارة التجريبي لا يتحقق من بيانات الدخول ولا يخزنها. استخدم تطبيق الويب المحمي للمصادقة الحقيقية.'
+  ,'Interactive demo data is stored in this browser only. This is not protected admin access.':'البيانات التجريبية التفاعلية محفوظة في هذا المتصفح فقط. هذا ليس دخول إدارة محميًا.'
+  ,'Available services':'خدمات متاحة','Registered clients':'عملاء مسجلون','Changes here affect requests in this browser demo only.':'التغييرات هنا تؤثر على الطلبات التجريبية في هذا المتصفح فقط.'
+  ,'Clients':'العملاء','No demo clients yet.':'لا يوجد عملاء تجريبيون بعد.','Manual records only. No payment is processed.':'سجلات يدوية فقط. لا تتم معالجة أي مدفوعات.'
+  ,'No transactions yet.':'لا توجد معاملات بعد.','Service request':'طلب خدمة','Choose a request':'اختر طلبًا','Amount (EGP)':'المبلغ (جنيه)','Note':'ملاحظة','Record transaction':'سجل المعاملة'
+  ,'Demo price saved.':'تم حفظ السعر التجريبي.','Transaction recorded in demo.':'تم تسجيل المعاملة التجريبية.','No demo requests yet.':'لا توجد طلبات تجريبية بعد.'
+  ,'Status':'الحالة','Scheduled':'مجدول','Cancelled':'ملغي','Overview':'نظرة عامة','Requests':'الطلبات','Transactions':'المعاملات','Admin sections':'أقسام الإدارة'
+  ,'This demo remembers your area on this device only.':'المعاينة تحفظ منطقتك على هذا الجهاز فقط.'
+  ,'Interactive demo · Data stays in this browser; no real bookings or payments.':'معاينة تفاعلية · البيانات في هذا المتصفح فقط، ولا توجد حجوزات أو مدفوعات حقيقية.'
+  ,'Download my demo data':'تنزيل بياناتي التجريبية','Delete this demo account':'حذف هذا الحساب التجريبي'
+  ,'Delete this demo account and its requests from this browser?':'هل تريد حذف هذا الحساب وطلباته التجريبية من هذا المتصفح؟'
+  ,'Demo account deleted.':'تم حذف الحساب التجريبي.'
 };
 const arabicCatalogue = {
   plumbing:['السباكة',['إصلاح تسريب الحنفيات والمواسير','تسليك الأحواض والصرف','تركيبات الحمام'],'حنفية حنفيات حنفية تسريب مواسير صرف سباك مطبخ حمام'],
@@ -278,6 +305,7 @@ function applyLanguage(){
   localize();
   updateGuideTip();
   document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===languageMode)));
+  document.querySelectorAll('[data-sheet-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.sheetLanguage===language)));
   $('#languageStatus').textContent=t(languageMode==='auto'?'Following your device language: {language}.':'Selected language: {language}.',{language:language==='ar'?'العربية':'English'});
   $('#locationLabel').textContent=state.location||t('Choose your area');
   if(toastContent&&!$('#toast').hidden)$('#toast').textContent=t(toastContent.message,toastContent.values);
@@ -290,6 +318,11 @@ function applyLanguage(){
     const draftCustomerEmail=$('#customerEmail')?.value;
     const draftCustomerName=$('#customerName')?.value;
     const draftCustomerPassword=$('#customerPassword')?.value;
+    const draftDemoCategory=$('#demoCategory')?.value;
+    const draftDemoArea=$('#demoArea')?.value;
+    const draftDemoDescription=$('#demoDescription')?.value;
+    const draftProfileName=$('#profileName')?.value;
+    const draftProfileArea=$('#profileArea')?.value;
     if(activeView==='location')openLocation();
     else if(activeView==='category')openCategory(state.selectedCategory.id);
     else if(activeView==='problem')openProblem();
@@ -298,6 +331,8 @@ function applyLanguage(){
     else if(activeView==='adminSignIn')openAdminSignIn();
     else if(activeView==='adminPanel')openAdminDashboard(adminSection);
     else if(activeView==='customerRequests')openCustomerRequests();
+    else if(activeView==='customerProfile')openCustomerProfile();
+    else if(activeView==='requestForm')openRequestForm();
     if(draftArea!==undefined&&$('#area'))$('#area').value=draftArea;
     if(draftProblem!==undefined&&$('#problem'))$('#problem').value=draftProblem;
     if(draftAdminUsername!==undefined&&$('#adminUsername'))$('#adminUsername').value=draftAdminUsername;
@@ -305,10 +340,35 @@ function applyLanguage(){
     if(draftCustomerEmail!==undefined&&$('#customerEmail'))$('#customerEmail').value=draftCustomerEmail;
     if(draftCustomerName!==undefined&&$('#customerName'))$('#customerName').value=draftCustomerName;
     if(draftCustomerPassword!==undefined&&$('#customerPassword'))$('#customerPassword').value=draftCustomerPassword;
+    if(draftDemoCategory!==undefined&&$('#demoCategory'))$('#demoCategory').value=draftDemoCategory;
+    if(draftDemoArea!==undefined&&$('#demoArea'))$('#demoArea').value=draftDemoArea;
+    if(draftDemoDescription!==undefined&&$('#demoDescription'))$('#demoDescription').value=draftDemoDescription;
+    if(draftProfileName!==undefined&&$('#profileName'))$('#profileName').value=draftProfileName;
+    if(draftProfileArea!==undefined&&$('#profileArea'))$('#profileArea').value=draftProfileArea;
   }
 }
 
 const state={filter:'all',query:'',expanded:false,location:'',intent:'account',selectedCategory:null,problem:''};
+const demoKey='contigoo.customerDemo.v1';
+const demoSessionKey='contigoo.customerDemo.current';
+let demo={accounts:[],requests:[],services:Object.fromEntries(categories.map(category=>[category.id,{active:true,price:''}])),transactions:[]};
+try{
+  const saved=JSON.parse(localStorage.getItem(demoKey)||'null');
+  if(saved&&Array.isArray(saved.accounts)&&Array.isArray(saved.requests)&&saved.services&&Array.isArray(saved.transactions))demo=saved;
+}catch{}
+let currentEmail='';
+try{currentEmail=localStorage.getItem(demoSessionKey)||'';}catch{}
+state.location=demo.accounts.find(account=>account.email===currentEmail)?.area||'';
+function saveDemo(){try{localStorage.setItem(demoKey,JSON.stringify(demo));localStorage.setItem(demoSessionKey,currentEmail);return true;}catch{return false;}}
+function currentCustomer(){return demo.accounts.find(account=>account.email===currentEmail)||null;}
+function demoService(id){return demo.services[id]||{active:true,price:''};}
+function demoReference(){return 'D-'+String(1001+demo.requests.length);}
+function demoId(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2);}
+async function passwordHash(password,salt){
+  const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:120000,hash:'SHA-256'},raw,256);
+  return Array.from(new Uint8Array(bits),byte=>byte.toString(16).padStart(2,'0')).join('');
+}
 const $=s=>document.querySelector(s);
 const sheet=$('#sheet');
 let returnFocus=null;
@@ -332,10 +392,11 @@ function renderCategories(){
 }
 function show(content){
   if(!sheet.open)returnFocus=openingControl||document.activeElement;
+  sheet.classList.toggle('admin-open',activeView==='adminPanel');
   $('#sheetContent').innerHTML=content;
   localize(sheet);
   paintIcons(sheet);
-  sheet.querySelectorAll('input,textarea').forEach(field=>field.addEventListener('invalid',()=>field.setCustomValidity(t(field.id==='area'?'Please enter a city or neighbourhood.':'Please add a little more detail (at least 8 characters).'))));
+  sheet.querySelectorAll('input,textarea').forEach(field=>field.addEventListener('input',()=>field.setCustomValidity('')));
   if(!sheet.open)sheet.showModal();
   sheet.scrollTop=0;
   $('#closeSheet').focus();
@@ -350,7 +411,7 @@ $('#closeSheet').addEventListener('click',close);
 function toast(message,values={}){clearTimeout(toastTimer);toastContent={message,values};$('#toast').textContent=t(message,values);$('#toast').hidden=false;toastTimer=setTimeout(()=>{$('#toast').hidden=true;toastContent=null;},4500);}
 function openLocation(){
   activeView='location';
-  show(`${photo("neighbourhood","sheet-photo")}<h2>Help, closer to home.</h2><p class="intro">Choose the neighbourhood you’re browsing for. You can change it whenever you need.</p><form id="locationForm"><label class="field-label" for="area">City or neighbourhood</label><input class="field" id="area" name="area" placeholder="e.g. Maadi, Cairo" maxlength="60" value="${escapeHTML(state.location)}" autocomplete="off" required><p class="sheet-caption">An area is enough for now. No full address needed.</p><button class="primary-button sheet-full" type="submit">Use this area ${icon('check')}</button></form><p class="preview-note">This preview remembers your area only while this page is open. Service availability is not connected yet.</p>`);
+  show(`${photo("neighbourhood","sheet-photo")}<h2>Help, closer to home.</h2><p class="intro">Choose the neighbourhood you’re browsing for. You can change it whenever you need.</p><form id="locationForm"><label class="field-label" for="area">City or neighbourhood</label><input class="field" id="area" name="area" placeholder="e.g. Maadi, Cairo" maxlength="60" value="${escapeHTML(state.location)}" autocomplete="off" required><p class="sheet-caption">An area is enough for now. No full address needed.</p><button class="primary-button sheet-full" type="submit">Use this area ${icon('check')}</button></form><p class="preview-note">${t('This demo remembers your area on this device only.')}</p>`);
   $('#locationForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#area').value.trim();if(!value){$('#area').setCustomValidity(t('Please enter a city or neighbourhood.'));$('#area').reportValidity();return;}state.location=value;$('#locationLabel').textContent=value;close();toast('Browsing for {area}',{area:value});});
   $('#area').addEventListener('input',()=>$('#area').setCustomValidity(''));
 }
@@ -358,20 +419,33 @@ function openCategory(id){
   activeView='category';
   const category=categories.find(c=>c.id===id);if(!category)return;
   state.selectedCategory=category;state.intent='service';
-  show(`${photo(categoryPhoto[category.id]||category.id,"sheet-photo")}<h2>${category.name}</h2><p class="intro">A little attention makes a big difference. Explore help with:</p><ul class="service-list">${category.items.map(item=>`<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul><button class="primary-button sheet-full" id="requestService">Request help ${icon('tool')}</button><p class="preview-note">${category.proposed?t('Suggested category for review.')+' ':''}${t('Preview only. Service availability and prices are not live.')}</p>`);
-  $('#requestService').addEventListener('click',openAccount);
+  const service=demoService(id);
+  show(`${photo(categoryPhoto[category.id]||category.id,"sheet-photo")}<h2>${category.name}</h2><p class="intro">A little attention makes a big difference. Explore help with:</p><ul class="service-list">${category.items.map(item=>`<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul>${service.price?`<p class="sheet-caption">${t('Demo price')}: ${escapeHTML(service.price)} EGP</p>`:''}<button class="primary-button sheet-full" id="requestService" ${service.active?'':'disabled'}>${service.active?`${t('Request help')} ${icon('tool')}`:t('Paused in this demo')}</button><p class="preview-note">${t('Demo data stays in this browser only. No real service request is sent.')}</p>`);
+  $('#requestService').addEventListener('click',()=>currentCustomer()?openRequestForm():openAccount());
 }
 function openProblem(){
   activeView='problem';
   state.intent='problem';state.selectedCategory=null;
-  show(`${photo("describe-repair","sheet-photo")}<h2>What’s happening at home?</h2><p class="intro">Tell us what needs attention. A short description is a great place to start.</p><form id="problemForm"><label class="field-label" for="problem">Describe the problem</label><textarea class="field" id="problem" minlength="8" maxlength="500" required placeholder="For example: the kitchen tap keeps dripping, even when it’s closed.">${escapeHTML(state.problem)}</textarea><button class="primary-button sheet-full" type="submit">Continue</button></form><p class="preview-note">Use an example for this preview. No request will be sent.</p>`);
-  $('#problemForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#problem').value.trim();if(value.length<8){$('#problem').setCustomValidity(t('Please add a little more detail (at least 8 characters).'));$('#problem').reportValidity();return;}state.problem=value;openAccount();});
+  show(`${photo("describe-repair","sheet-photo")}<h2>What’s happening at home?</h2><p class="intro">Tell us what needs attention. A short description is a great place to start.</p><form id="problemForm"><label class="field-label" for="problem">Describe the problem</label><textarea class="field" id="problem" minlength="8" maxlength="500" required placeholder="For example: the kitchen tap keeps dripping, even when it’s closed.">${escapeHTML(state.problem)}</textarea><button class="primary-button sheet-full" type="submit">Continue</button></form><p class="preview-note">${t('Choose a service yourself in the next step. AI matching is not connected in this demo.')}</p>`);
+  $('#problemForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#problem').value.trim();if(value.length<8){$('#problem').setCustomValidity(t('Please add a little more detail (at least 8 characters).'));$('#problem').reportValidity();return;}state.problem=value;currentCustomer()?openRequestForm():openAccount();});
   $('#problem').addEventListener('input',()=>$('#problem').setCustomValidity(''));
 }
 function openAccount(){
   activeView='account';
+  const customer=currentCustomer();
+  if(customer){
+    show(`<h2>${t('Your Contigoo account')}</h2><p class="intro">${escapeHTML(customer.name)} · ${escapeHTML(customer.email)}</p><div class="account-actions"><button class="option" id="accountRequests">${icon('message')}<span><strong>${t('My service requests')}</strong><small>${t('Follow your service requests.')}</small></span></button><button class="option" id="accountProfile">${icon('user')}<span><strong>${t('Edit profile')}</strong><small>${t('Save your name and area.')}</small></span></button><button class="option" id="accountNewRequest">${icon('plus')}<span><strong>${t('New service request')}</strong><small>${t('Choose a category and describe the problem.')}</small></span></button><button class="option" id="adminEntry">${icon('lock')}<span><strong>${t('Business admin')}</strong><small>${t('Interactive demo workspace.')}</small></span></button></div><button class="secondary-button sheet-full" id="customerExport">${t('Download my demo data')}</button><button class="secondary-button sheet-full" id="customerSignOut">${t('Sign out')}</button><button class="text-button sheet-full" id="customerDelete">${t('Delete this demo account')}</button><p class="preview-note">${t('Demo data stays in this browser only. No real service request is sent.')}</p>`);
+    $('#accountRequests').addEventListener('click',openCustomerRequests);
+    $('#accountProfile').addEventListener('click',openCustomerProfile);
+    $('#accountNewRequest').addEventListener('click',()=>{state.intent='account';openRequestForm();});
+    $('#adminEntry').addEventListener('click',openAdminSignIn);
+    $('#customerExport').addEventListener('click',()=>{const requests=demo.requests.filter(item=>item.customerId===customer.id);const ids=new Set(requests.map(item=>item.id));const data={customer:{name:customer.name,email:customer.email,area:customer.area},requests,transactions:demo.transactions.filter(item=>ids.has(item.requestId))};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='contigoo-demo-data.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+    $('#customerSignOut').addEventListener('click',()=>{currentEmail='';saveDemo();openAccount();});
+    $('#customerDelete').addEventListener('click',()=>{if(!confirm(t('Delete this demo account and its requests from this browser?')))return;const ids=new Set(demo.requests.filter(item=>item.customerId===customer.id).map(item=>item.id));demo.requests=demo.requests.filter(item=>item.customerId!==customer.id);demo.transactions=demo.transactions.filter(item=>!ids.has(item.requestId));demo.accounts=demo.accounts.filter(item=>item.id!==customer.id);currentEmail='';saveDemo();openAccount();toast('Demo account deleted.');});
+    return;
+  }
   const context=state.intent==='service'?t('Continue with your {category} request.',{category:language==='ar'?t(state.selectedCategory.name):state.selectedCategory.name.toLowerCase()}):state.intent==='problem'?'Your problem description is kept while you continue.':'Find home services, follow your requests, or access business administration.';
-  show(`${state.intent==='service'||state.intent==='problem'?'<button class="back-button" id="backToIntent">Back to your request</button>':''}<h2>Your Contigoo account</h2><p class="intro">${escapeHTML(context)}</p><div class="account-actions"><button class="option" id="customerAccount">${icon('user')}<span><strong>Customer sign in</strong><small>Follow your service requests.</small></span></button><button class="option" id="customerRegister">${icon('plus')}<span><strong>Create customer account</strong><small>Save your details and request history.</small></span></button><button class="option" id="adminEntry">${icon('lock')}<span><strong>Business admin</strong><small>Secure workspace for the Contigoo operating team.</small></span></button></div><p class="preview-note">Customer account creation and sign-in are not connected in this static preview.</p>`);
+  show(`${state.intent==='service'||state.intent==='problem'?'<button class="back-button" id="backToIntent">Back to your request</button>':''}<h2>Your Contigoo account</h2><p class="intro">${escapeHTML(context)}</p><div class="account-actions"><button class="option" id="customerAccount">${icon('user')}<span><strong>Customer sign in</strong><small>Follow your service requests.</small></span></button><button class="option" id="customerRegister">${icon('plus')}<span><strong>Create customer account</strong><small>Save your details and request history.</small></span></button><button class="option" id="adminEntry">${icon('lock')}<span><strong>Business admin</strong><small>${t('Interactive demo workspace.')}</small></span></button></div><p class="preview-note">${t('Demo accounts and requests stay in this browser only.')}</p>`);
   $('#backToIntent')?.addEventListener('click',()=>state.intent==='service'?openCategory(state.selectedCategory.id):openProblem());
   $('#customerAccount').addEventListener('click',()=>openCustomerAccount('login'));
   $('#customerRegister').addEventListener('click',()=>openCustomerAccount('register'));
@@ -381,21 +455,47 @@ function openCustomerAccount(mode='login'){
   activeView='customerAccount';
   customerAccountMode=mode;
   const registering=mode==='register';
-  show(`<h2>${registering?'Create customer account':'Customer sign in'}</h2><p class="intro">Use a customer account to save your details and track service requests.</p><form id="customerLoginForm">${registering?'<label class="field-label" for="customerName">Your name</label><input class="field" id="customerName" autocomplete="name">':''}<label class="field-label" for="customerEmail">Email address</label><input class="field" id="customerEmail" type="email" autocomplete="email" placeholder="you@example.com"><label class="field-label" for="customerPassword">Password</label><input class="field" id="customerPassword" type="password" autocomplete="${registering?'new-password':'current-password'}"><button class="primary-button sheet-full" type="submit">${registering?'Create account':'Sign in'}</button></form><p class="preview-note">Customer authentication is not connected in this design preview. No account or request will be created.</p><button class="back-button" id="customerBack">Back to account options</button>`);
-  $('#customerLoginForm').addEventListener('submit',e=>{e.preventDefault();toast(registering?'Account creation is not connected in this preview.':'Sign in is not connected in this preview.');});
+  show(`<h2>${registering?'Create customer account':'Customer sign in'}</h2><p class="intro">${t('Use a demo-only password. This account stays on this device.')}</p><form id="customerLoginForm">${registering?'<label class="field-label" for="customerName">Your name</label><input class="field" id="customerName" autocomplete="name" minlength="2" maxlength="100" required>':''}<label class="field-label" for="customerEmail">Email address</label><input class="field" id="customerEmail" type="email" autocomplete="email" placeholder="you@example.com" required><label class="field-label" for="customerPassword">Password</label><input class="field" id="customerPassword" type="password" minlength="${registering?12:1}" autocomplete="${registering?'new-password':'current-password'}" required><button class="primary-button sheet-full" type="submit">${registering?'Create account':'Sign in'}</button><p id="customerFormError" class="demo-error" role="alert" hidden></p></form><p class="preview-note">${t('Demo accounts and requests stay in this browser only.')}</p><button class="back-button" id="customerBack">Back to account options</button>`);
+  $('#customerLoginForm').addEventListener('submit',async e=>{
+    e.preventDefault();const button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;
+    const email=$('#customerEmail').value.trim().toLowerCase();const password=$('#customerPassword').value;const error=$('#customerFormError');
+    try{
+      let customer=demo.accounts.find(item=>item.email===email);
+      if(registering){
+        if(customer)throw Error('An account with this email already exists on this device.');
+        const salt=demoId();customer={id:demoId(),email,name:$('#customerName').value.trim(),area:state.location,salt,hash:await passwordHash(password,salt)};
+        demo.accounts.push(customer);
+      }else if(!customer||customer.hash!==await passwordHash(password,customer.salt))throw Error('Email or password is not correct for this demo account.');
+      currentEmail=email;if(!saveDemo())throw Error('Browser storage is unavailable. Try a normal browser window.');
+      if(state.intent==='service'||state.intent==='problem')openRequestForm();else openCustomerRequests();
+    }catch(failure){error.textContent=t(failure.message);error.hidden=false;button.disabled=false;}
+  });
   $('#customerBack').addEventListener('click',openAccount);
 }
 function openCustomerRequests(){
   activeView='customerRequests';
-  show(`<h2>My service requests</h2><p class="intro">Sign in to follow your service requests and see updates from Contigoo.</p><button class="primary-button sheet-full" id="requestsSignIn">Customer sign in</button><p class="preview-note">Request history and customer authentication are not connected in this preview.</p>`);
-  $('#requestsSignIn').addEventListener('click',openCustomerAccount);
+  const customer=currentCustomer();
+  if(!customer){show(`<h2>My service requests</h2><p class="intro">Sign in to follow your service requests and see updates from Contigoo.</p><button class="primary-button sheet-full" id="requestsSignIn">Customer sign in</button><p class="preview-note">${t('Demo accounts and requests stay in this browser only.')}</p>`);$('#requestsSignIn').addEventListener('click',()=>openCustomerAccount('login'));return;}
+  const requests=demo.requests.filter(item=>item.customerId===customer.id).reverse();
+  show(`<button class="back-button" id="requestsBack">${t('Account')}</button><h2>${t('My service requests')}</h2><p class="intro">${escapeHTML(customer.name)} · ${requests.length} ${t('requests')}</p><div class="admin-requests">${requests.length?requests.map(item=>`<article class="admin-request"><div><strong>${escapeHTML(item.reference)} · ${t(categories.find(category=>category.id===item.category)?.name||item.category)}</strong><span>${escapeHTML(item.area)}</span><small>${escapeHTML(item.description)}</small><small>${new Date(item.createdAt).toLocaleDateString(language==='ar'?'ar-EG':'en-GB')}</small></div><span class="request-state">${t(item.status)}</span><small>${t('Payment record')}: ${t(demo.transactions.find(transaction=>transaction.requestId===item.id)?.status||'Unrecorded')}</small></article>`).join(''):`<p class="sheet-caption">${t('No requests yet. Choose a service to begin.')}</p>`}</div><button class="primary-button sheet-full" id="newRequest">${t('New service request')}</button><p class="preview-note">${t('Demo data stays in this browser only. No real service request is sent.')}</p>`);
+  $('#requestsBack').addEventListener('click',openAccount);$('#newRequest').addEventListener('click',()=>{state.intent='account';openRequestForm();});
+}
+function openCustomerProfile(){
+  activeView='customerProfile';const customer=currentCustomer();if(!customer)return openAccount();
+  show(`<button class="back-button" id="profileBack">${t('Account')}</button><h2>${t('Edit profile')}</h2><form id="profileForm"><label class="field-label" for="profileName">${t('Your name')}</label><input class="field" id="profileName" minlength="2" maxlength="100" required value="${escapeHTML(customer.name)}"><label class="field-label" for="profileArea">${t('City or neighbourhood')}</label><input class="field" id="profileArea" maxlength="100" value="${escapeHTML(customer.area||'')}"><button class="primary-button sheet-full">${t('Save changes')}</button></form>`);
+  $('#profileBack').addEventListener('click',openAccount);$('#profileForm').addEventListener('submit',event=>{event.preventDefault();customer.name=$('#profileName').value.trim();customer.area=$('#profileArea').value.trim();state.location=customer.area;$('#locationLabel').textContent=state.location||t('Choose your area');saveDemo();openAccount();toast('Profile saved.');});
+}
+function openRequestForm(){
+  activeView='requestForm';const customer=currentCustomer();if(!customer)return openAccount();
+  const chosen=state.selectedCategory?.id||'';
+  show(`<button class="back-button" id="requestBack">${t('Account')}</button><h2>${t('New service request')}</h2><p class="intro">${t('Choose a category and describe the problem.')}</p><form id="demoRequestForm"><label class="field-label" for="demoCategory">${t('Service catalogue')}</label><select class="field" id="demoCategory" required><option value="">${t('Choose a service')}</option>${categories.map(category=>`<option value="${category.id}" ${category.id===chosen?'selected':''} ${demoService(category.id).active?'':'disabled'}>${t(category.name)}${demoService(category.id).active?'':` — ${t('Paused')}`}</option>`).join('')}</select><label class="field-label" for="demoArea">${t('City or neighbourhood')}</label><input class="field" id="demoArea" minlength="2" maxlength="100" required value="${escapeHTML(state.location||customer.area||'')}"><label class="field-label" for="demoDescription">${t('Describe the problem')}</label><textarea class="field" id="demoDescription" minlength="8" maxlength="2000" required>${escapeHTML(state.problem)}</textarea><button class="primary-button sheet-full">${t('Save demo request')}</button></form><p class="preview-note">${t('Demo data stays in this browser only. No real service request is sent.')}</p>`);
+  $('#requestBack').addEventListener('click',openAccount);$('#demoRequestForm').addEventListener('submit',event=>{event.preventDefault();const category=$('#demoCategory').value;if(!demoService(category).active)return toast('This service is paused in the demo.');const item={id:demoId(),reference:demoReference(),customerId:customer.id,category,area:$('#demoArea').value.trim(),description:$('#demoDescription').value.trim(),status:'New',createdAt:new Date().toISOString()};demo.requests.push(item);state.intent='account';state.problem='';state.selectedCategory=null;state.location=item.area;saveDemo();$('#locationLabel').textContent=item.area;openCustomerRequests();toast('Demo request saved.');});
 }
 function openAdminSignIn(){
   activeView='adminSignIn';
-  show(`<button class="back-button" id="adminBack">Back to account options</button><span class="admin-mark">${icon('shield')}</span><h2>Business admin sign in</h2><p class="intro">Private workspace for the one Contigoo business. Manage services, clients, service requests and transaction records.</p><form id="adminLoginForm"><label class="field-label" for="adminUsername">Username</label><input class="field" id="adminUsername" autocomplete="username" placeholder="${t('contigoo')}"><label class="field-label" for="adminPassword">Password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" placeholder="${t('admin')}"><button class="primary-button sheet-full" type="submit">Sign in</button></form><p class="preview-note">Authentication and server access are not connected in this static preview. No credentials are stored or checked here.</p><button class="secondary-button sheet-full" id="openAdminPreview">Open sample admin dashboard</button>`);
+  show(`<button class="back-button" id="adminBack">Back to account options</button><span class="admin-mark">${icon('shield')}</span><h2>Business admin sign in</h2><p class="intro">Private workspace for the one Contigoo business. Manage services, clients, service requests and transaction records.</p><form id="adminLoginForm"><label class="field-label" for="adminUsername">Username</label><input class="field" id="adminUsername" autocomplete="username" placeholder="${t('contigoo')}"><label class="field-label" for="adminPassword">Password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" placeholder="${t('admin')}"><button class="primary-button sheet-full" type="submit">${t('Open demo admin')}</button></form><p class="preview-note">${t('Demo admin access does not check or store credentials. Use the protected web app for real authentication.')}</p>`);
   $('#adminBack').addEventListener('click',openAccount);
-  $('#adminLoginForm').addEventListener('submit',e=>{e.preventDefault();toast('Sign in is not connected in this preview.');});
-  $('#openAdminPreview').addEventListener('click',()=>openAdminDashboard('overview'));
+  $('#adminLoginForm').addEventListener('submit',e=>{e.preventDefault();$('#adminPassword').value='';openAdminDashboard('overview');});
 }
 function openAdminDashboard(section='overview'){
   activeView='adminPanel';
@@ -403,20 +503,21 @@ function openAdminDashboard(section='overview'){
   const sections=['overview','requests','services','clients','transactions'];
   const labels={overview:'Overview',requests:'Requests',services:'Services',clients:'Clients',transactions:'Transactions'};
   let content='';
-  if(section==='overview')content=`<div class="admin-stats"><article><strong>8</strong><span>Active requests</span></article><article><strong>3</strong><span>Awaiting review</span></article><article><strong>126</strong><span>Registered clients</span></article></div><h3>Recent service requests</h3>${adminRequestRows()}`;
-  if(section==='requests')content=`<h3>Service requests</h3>${adminRequestRows()}`;
-  if(section==='services')content=`<h3>Service catalogue</h3><p class="sheet-caption">All services are managed by one Contigoo business.</p><div class="admin-list">${categories.slice(0,6).map((c,i)=>`<article><span>${t(c.name)}</span><button type="button" class="status-pill" data-service-toggle="${i}" data-status="${i===4?'paused':'available'}">${t(i===4?'Paused':'Available')}</button></article>`).join('')}</div>`;
-  if(section==='clients')content=`<h3>Clients</h3><div class="admin-list"><article><span>Amira Hassan</span><small>4 service requests</small></article><article><span>Omar Saleh</span><small>2 service requests</small></article><article><span>Mariam Adel</span><small>1 service request</small></article></div>`;
-  if(section==='transactions')content=`<h3>Service transactions</h3><div class="admin-list transaction-list"><article><span>SR-1048 · Plumbing</span><button type="button" class="status-pill" data-payment="0" data-status="unpaid">${t('Unpaid')}</button></article><article><span>SR-1047 · Cleaning</span><button type="button" class="status-pill" data-payment="1" data-status="paid">${t('Paid')}</button></article><article><span>SR-1046 · Air conditioning</span><button type="button" class="status-pill" data-payment="2" data-status="unpaid">${t('Unpaid')}</button></article></div><p class="sheet-caption">Sample payment-status records only. No payment is processed.</p>`;
-  show(`<button class="back-button" id="adminExit">Back to admin sign in</button><div class="admin-heading"><span class="admin-mark">${icon('shield')}</span><div><h2>Contigoo admin</h2><p>One business · customer services</p></div></div><p class="preview-note">Sample data · local preview only</p><nav class="admin-tabs" aria-label="Admin sections">${sections.map(id=>`<button type="button" data-admin-section="${id}" aria-current="${section===id?'page':'false'}">${labels[id]}</button>`).join('')}</nav><div class="admin-content">${content}</div>`);
+  if(section==='overview')content=`<div class="admin-stats"><article><strong>${demo.requests.filter(item=>!['Complete','Cancelled'].includes(item.status)).length}</strong><span>${t('Active requests')}</span></article><article><strong>${categories.filter(item=>demoService(item.id).active).length}</strong><span>${t('Available services')}</span></article><article><strong>${demo.accounts.length}</strong><span>${t('Registered clients')}</span></article></div><h3>${t('Recent service requests')}</h3>${adminRequestRows()}`;
+  if(section==='requests')content=`<h3>${t('Service requests')}</h3>${adminRequestRows()}`;
+  if(section==='services')content=`<h3>${t('Service catalogue')}</h3><p class="sheet-caption">${t('Changes here affect requests in this browser demo only.')}</p><div class="admin-list">${categories.map(category=>`<article class="demo-service-row"><span>${t(category.name)}</span><div><button type="button" class="status-pill" data-service-toggle="${category.id}" data-status="${demoService(category.id).active?'available':'paused'}">${t(demoService(category.id).active?'Available':'Paused')}</button><label>${t('Demo price')} (EGP)<input type="number" min="0" step="0.01" max="10000000" data-service-price="${category.id}" value="${escapeHTML(demoService(category.id).price||'')}" placeholder="${t('Quote only')}"></label></div></article>`).join('')}</div>`;
+  if(section==='clients')content=`<h3>${t('Clients')}</h3><div class="admin-list">${demo.accounts.length?demo.accounts.map(customer=>`<article><span><strong>${escapeHTML(customer.name)}</strong><small>${escapeHTML(customer.email)} · ${escapeHTML(customer.area||'')}</small></span><small>${demo.requests.filter(item=>item.customerId===customer.id).length} ${t('requests')}</small></article>`).join(''):`<p class="sheet-caption">${t('No demo clients yet.')}</p>`}</div>`;
+  if(section==='transactions')content=`<h3>${t('Service transactions')}</h3><p class="sheet-caption">${t('Manual records only. No payment is processed.')}</p><div class="admin-list">${demo.transactions.length?demo.transactions.slice().reverse().map(item=>{const request=demo.requests.find(row=>row.id===item.requestId);return `<article><span>${escapeHTML(request?.reference||'')} · ${escapeHTML(item.amount)} EGP<small>${t(item.status)} · ${escapeHTML(item.note||'')}</small></span></article>`;}).join(''):`<p class="sheet-caption">${t('No transactions yet.')}</p>`}</div><form id="demoTransactionForm" class="demo-admin-form"><label>${t('Service request')}<select id="transactionRequest" required><option value="">${t('Choose a request')}</option>${demo.requests.filter(item=>item.status!=='Cancelled').map(item=>`<option value="${item.id}">${escapeHTML(item.reference)}</option>`).join('')}</select></label><label>${t('Amount (EGP)')}<input id="transactionAmount" type="number" min="0.01" max="10000000" step="0.01" required></label><label>${t('Payment record')}<select id="transactionStatus"><option value="Recorded">${t('Recorded')}</option><option value="Settled">${t('Settled')}</option><option value="Void">${t('Void')}</option></select></label><label>${t('Note')}<input id="transactionNote" maxlength="200"></label><button class="primary-button sheet-full">${t('Record transaction')}</button></form>`;
+  show(`<button class="back-button" id="adminExit">Back to admin sign in</button><div class="admin-heading"><span class="admin-mark">${icon('shield')}</span><div><h2>Contigoo admin</h2><p>One business · customer services</p></div></div><p class="preview-note">${t('Interactive demo data is stored in this browser only. This is not protected admin access.')}</p><nav class="admin-tabs" aria-label="Admin sections">${sections.map(id=>`<button type="button" data-admin-section="${id}" aria-current="${section===id?'page':'false'}">${t(labels[id])}</button>`).join('')}</nav><div class="admin-content">${content}</div>`);
   $('#adminExit').addEventListener('click',openAdminSignIn);
   sheet.querySelectorAll('[data-admin-section]').forEach(button=>button.addEventListener('click',()=>openAdminDashboard(button.dataset.adminSection)));
-  sheet.querySelectorAll('[data-service-toggle]').forEach(button=>button.addEventListener('click',()=>{button.dataset.status=button.dataset.status==='available'?'paused':'available';button.textContent=t(button.dataset.status==='available'?'Available':'Paused');}));
-  sheet.querySelectorAll('[data-payment]').forEach(button=>button.addEventListener('click',()=>{button.dataset.status=button.dataset.status==='paid'?'unpaid':'paid';button.textContent=t(button.dataset.status==='paid'?'Paid':'Unpaid');}));
-  sheet.querySelectorAll('[data-request-status]').forEach(button=>button.addEventListener('click',()=>{const row=button.closest('.admin-request');const label=row.querySelector('[data-current-status]');label.textContent=t(button.dataset.requestStatus==='complete'?'Complete':'Scheduled');}));
+  sheet.querySelectorAll('[data-service-toggle]').forEach(button=>button.addEventListener('click',()=>{const service=demo.services[button.dataset.serviceToggle]||{active:true,price:''};service.active=!service.active;demo.services[button.dataset.serviceToggle]=service;saveDemo();openAdminDashboard('services');}));
+  sheet.querySelectorAll('[data-service-price]').forEach(input=>input.addEventListener('change',()=>{const service=demo.services[input.dataset.servicePrice]||{active:true,price:''};service.price=input.value;demo.services[input.dataset.servicePrice]=service;saveDemo();toast('Demo price saved.');}));
+  sheet.querySelectorAll('[data-request-status]').forEach(input=>input.addEventListener('change',()=>{const request=demo.requests.find(item=>item.id===input.dataset.requestStatus);if(request){request.status=input.value;saveDemo();openAdminDashboard(section);}}));
+  $('#demoTransactionForm')?.addEventListener('submit',event=>{event.preventDefault();demo.transactions.push({id:demoId(),requestId:$('#transactionRequest').value,amount:$('#transactionAmount').value,status:$('#transactionStatus').value,note:$('#transactionNote').value.trim(),createdAt:new Date().toISOString()});saveDemo();openAdminDashboard('transactions');toast('Transaction recorded in demo.');});
 }
 function adminRequestRows(){
-  return `<div class="admin-requests"><article class="admin-request"><div><strong>SR-1048</strong><span>Plumbing · Amira Hassan</span><small>Today, 10:30</small></div><span class="request-state" data-current-status>New</span><div class="request-actions"><button type="button" data-request-status="scheduled">Mark scheduled</button><button type="button" data-request-status="complete">Mark complete</button></div></article><article class="admin-request"><div><strong>SR-1047</strong><span>Cleaning · Omar Saleh</span><small>Tomorrow, 09:00</small></div><span class="request-state">Scheduled</span></article><article class="admin-request"><div><strong>SR-1046</strong><span>Air conditioning · Mariam Adel</span><small>Awaiting review</small></div><span class="request-state">New</span></article></div>`;
+  return `<div class="admin-requests">${demo.requests.length?demo.requests.slice().reverse().map(item=>{const customer=demo.accounts.find(account=>account.id===item.customerId);return `<article class="admin-request"><div><strong>${escapeHTML(item.reference)}</strong><span>${t(categories.find(category=>category.id===item.category)?.name||item.category)} · ${escapeHTML(customer?.name||'')}</span><small>${escapeHTML(item.area)} · ${escapeHTML(item.description)}</small></div><label class="demo-status-label">${t('Status')}<select data-request-status="${item.id}">${['New','Scheduled','In progress','Complete','Cancelled'].map(status=>`<option value="${status}" ${item.status===status?'selected':''}>${t(status)}</option>`).join('')}</select></label></article>`;}).join(''):`<p class="sheet-caption">${t('No demo requests yet.')}</p>`}</div>`;
 }
 function goServices(){
   if(guideStep==='findService'){startGuide('search');return;}
@@ -503,6 +604,12 @@ $('#languageMode').addEventListener('click',event=>{
   if(!button)return;
   languageMode=button.dataset.language;
   try{localStorage.setItem(languageStorageKey,languageMode);}catch{/* Keep switching usable when storage is blocked. */}
+  applyLanguage();
+});
+$('#sheetLanguage').addEventListener('click',event=>{
+  const button=event.target.closest('[data-sheet-language]');if(!button)return;
+  languageMode=button.dataset.sheetLanguage;
+  try{localStorage.setItem(languageStorageKey,languageMode);}catch{}
   applyLanguage();
 });
 window.addEventListener('languagechange',()=>{if(languageMode==='auto')applyLanguage();});
