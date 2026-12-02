@@ -298,11 +298,15 @@ dialog{border:1px solid #dce6df;border-radius:25px;padding:32px;max-width:460px;
 .service-option:hover,.service-option:focus-visible{color:var(--green)}
 .service-option svg{width:17px;height:17px;color:var(--green)}
 .service-option:disabled{opacity:.55}
+.client-edit-button{min-height:40px;padding:8px 11px;border-radius:9px;background:#edf3e8;color:var(--green);font-size:12px;font-weight:650}
+#clientEditForm h3{grid-column:1/-1}
 .demo-error[hidden]{display:none}
 .sheet-language{display:flex;gap:4px;width:max-content;max-width:calc(100% - 44px);margin-bottom:14px;padding:3px;border:1px solid var(--line);border-radius:11px}
 .sheet-language button{min-height:36px;padding:6px 10px;border-radius:8px;background:transparent;color:var(--ink);font-size:12px}
 .sheet-language button[aria-pressed=true]{background:var(--ink);color:#fff}
 dialog.admin-open{max-width:920px;width:calc(100% - 32px)}
+dialog{position:fixed;inset:0;margin:auto}
+@media(max-width:540px){dialog{inset:auto 0 0;margin:0}}
 .demo-admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .demo-admin-form label,.demo-status-label,.demo-service-row label{display:grid;gap:5px;font-size:12px;color:var(--muted)}
 .demo-admin-form input,.demo-admin-form select,.demo-status-label select,.demo-service-row input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:9px;padding:8px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
