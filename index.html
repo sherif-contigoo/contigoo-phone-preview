@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f5faf8">
   <meta name="description" content="Contigoo — a little help for everything at home.">
   <title>Contigoo · Feel at home</title>
-  <link rel="stylesheet" href="styles.css?v=abb6aa783a23f2b0">
-  <script src="app.js?v=8eac3d0d4d9bd475" defer></script>
+  <link rel="stylesheet" href="styles.css?v=312554391fc69f78">
+  <script src="app.js?v=d60a387a84736908" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to services</a>
@@ -32,11 +32,10 @@
     <aside class="visit-guide" id="visitGuide" aria-labelledby="visitGuideTitle" hidden>
       <div>
         <h2 id="visitGuideTitle">New to Contigoo?</h2>
-        <p>What brings you here?</p>
+      <p>Need a hand with something at home?</p>
       </div>
       <div class="visit-actions">
-        <button type="button" class="primary-button" id="guideServices">I need a service</button>
-        <button type="button" class="secondary-button" id="guideBusiness">I’m a business owner</button>
+        <button type="button" class="primary-button" id="guideServices">Show me home services</button>
         <button type="button" class="text-button" id="dismissGuide">Skip guide</button>
       </div>
     </aside>
@@ -80,11 +79,10 @@
 
     <section class="need-help" aria-labelledby="notSureTitle"><img class="help-photo" src="describe-repair.webp?v=70ddd41be33c7642" width="640" height="426" alt="" loading="lazy"><div><h3 id="notSureTitle">Not sure where to start?</h3><p>Tell us what needs fixing. We’ll help you describe it.</p></div><button class="secondary-button" id="describeProblem">Describe the problem</button></section>
 
-    <section class="business-card" aria-labelledby="businessTitle"><div class="business-copy"><p class="eyebrow">YOUR SKILLS. YOUR SHOP. YOUR OPPORTUNITY.</p><h2 id="businessTitle">Make yourself<br>at home on Contigoo.</h2><p>Offer services, sell products, or do both.<br>One business account. Your next chapter.</p><button class="dark-button" id="joinBusiness">Grow your business <span data-icon="store"></span></button></div><img class="business-photo" src="business.webp?v=9a23ec9990df8ed9" width="640" height="426" alt="" loading="lazy"></section>
     <footer class="page-footer"><span class="brand footer-brand">contigoo</span><span>A little help. A happier home.</span><small>Interactive design preview · No bookings or accounts are created.</small></footer>
   </main>
 
-  <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item selected" id="navHome" aria-current="page"><span data-icon="home"></span><span>Home</span></button><button class="nav-item" id="navServices"><span data-icon="grid"></span><span>Services</span></button><button class="nav-item" id="navBusiness"><span data-icon="store"></span><span>For business</span></button><button class="nav-item" id="navAccount"><span data-icon="user"></span><span>Account</span></button></nav>
+  <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item selected" id="navHome" aria-current="page"><span data-icon="home"></span><span>Home</span></button><button class="nav-item" id="navServices"><span data-icon="grid"></span><span>Services</span></button><button class="nav-item" id="navRequests"><span data-icon="message"></span><span>My requests</span></button><button class="nav-item" id="navAccount"><span data-icon="user"></span><span>Account</span></button></nav>
 
   <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet-handle" aria-hidden="true"></div><button class="close-button" id="closeSheet" aria-label="Close dialog"><span data-icon="close"></span></button><div id="sheetContent"></div></dialog>
   <div class="toast" id="toast" role="status" hidden></div>

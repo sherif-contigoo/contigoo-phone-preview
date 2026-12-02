@@ -66,15 +66,88 @@ const categories=[
 // English copy remains the source text; Arabic covers the whole review journey.
 const arabic = {
   'New to Contigoo?':'أول مرة تستخدم كونتيجو؟',
-  'What brings you here?':'إيه اللي جابك هنا؟',
-  'I need a service':'محتاج خدمة',
-  'I’m a business owner':'أنا صاحب نشاط تجاري',
+  'Need a hand with something at home?':'محتاج مساعدة في البيت؟',
+  'Show me home services':'اعرض خدمات المنزل',
   'Skip guide':'تخطّي الجولة',
   'Getting started':'ابدأ مع كونتيجو',
   'Tap Find a service to see the kinds of help available for your home.':'اضغط على «ابحث عن خدمة» وشوف أنواع المساعدة المتاحة لبيتك.',
   'Search for what needs fixing, or choose a service below.':'ابحث عن اللي محتاج يتصلّح، أو اختار خدمة من اللي تحت.',
-  'Tap Grow your business to see how to offer services, sell products, or do both.':'اضغط على «نمّي شغلك» علشان تعرف إزاي تقدّم خدمات أو تبيع منتجات أو تعمل الاتنين.',
-  'Choose what you offer, then create your business account. Already have one? Select Sign in.':'اختار بتقدّم إيه، وبعدها اضغط «إنشاء حساب». عندك حساب بالفعل؟ اختار «تسجيل الدخول».',
+  'My requests':'طلباتي',
+  'Business admin':'إدارة النشاط',
+  'Business admin sign in':'تسجيل دخول مسؤول النشاط',
+  'Your Contigoo account':'حسابك في كونتيجو',
+  'Customer account':'حساب العميل',
+  'Create customer account':'إنشاء حساب عميل',
+  'Create account':'إنشاء حساب',
+  'Follow your service requests.':'تابع طلبات الخدمة الخاصة بك.',
+  'Save your details and request history.':'احفظ بياناتك وسجل طلباتك.',
+  'Use a customer account to save your details and track service requests.':'استخدم حساب العميل لحفظ بياناتك ومتابعة طلبات الخدمة.',
+  'Your name':'اسمك',
+  'Password':'كلمة المرور',
+  'Customer account creation and sign-in are not connected in this static preview.':'إنشاء حساب العميل وتسجيل الدخول غير متصلين في هذه المعاينة الثابتة.',
+  'Account creation is not connected in this preview.':'إنشاء الحساب غير متصل في هذه المعاينة.',
+  'Sign in or create an account to manage your service requests.':'سجّل الدخول أو أنشئ حساباً لمتابعة طلبات الخدمة.',
+  'Secure workspace for the Contigoo operating team.':'مساحة عمل آمنة لفريق كونتيجو.',
+  'Account creation and sign-in are not connected yet. This preview does not collect personal information.':'إنشاء الحساب وتسجيل الدخول غير متصلين بعد. لا تجمع هذه المعاينة أي بيانات شخصية.',
+  'Customer sign in':'دخول العميل',
+  'Email address':'البريد الإلكتروني',
+  'Use a customer account to save your details and track service requests.':'استخدم حساب العميل لحفظ بياناتك ومتابعة طلبات الخدمة.',
+  'Customer authentication is not connected in this design preview. No account or request will be created.':'تسجيل دخول العميل غير متصل في معاينة التصميم. لن يتم إنشاء حساب أو طلب.',
+  'My service requests':'طلبات الخدمة الخاصة بي',
+  'Sign in to follow your service requests and see updates from Contigoo.':'سجّل الدخول لمتابعة طلبات الخدمة ومعرفة تحديثاتها من كونتيجو.',
+  'Request history and customer authentication are not connected in this preview.':'سجل الطلبات وتسجيل دخول العملاء غير متصلين في هذه المعاينة.',
+  'Private workspace for the one Contigoo business. Manage services, clients, service requests and transaction records.':'مساحة خاصة بنشاط كونتيجو الواحد لإدارة الخدمات والعملاء وطلبات الخدمة وسجلات المعاملات.',
+  'Authentication and server access are not connected in this static preview. No credentials are stored or checked here.':'تسجيل الدخول والوصول إلى الخادم غير متصلين في هذه المعاينة الثابتة. لا تُحفظ بيانات الدخول ولا يتم التحقق منها.',
+  'One business · customer services':'نشاط واحد · خدمات للعملاء',
+  'Amira Hassan':'أميرة حسن',
+  'Omar Saleh':'عمر صالح',
+  'Mariam Adel':'مريم عادل',
+  '4 service requests':'٤ طلبات خدمة',
+  '2 service requests':'طلبا خدمة',
+  '1 service request':'طلب خدمة واحد',
+  'Service requests':'طلبات الخدمة',
+  'SR-1048 · Plumbing':'طلب ١٠٤٨ · سباكة',
+  'SR-1047 · Cleaning':'طلب ١٠٤٧ · تنظيف',
+  'SR-1046 · Air conditioning':'طلب ١٠٤٦ · تكييف',
+  'Today, 10:30':'اليوم، ١٠:٣٠',
+  'Tomorrow, 09:00':'غداً، ٠٩:٠٠',
+  'Sample payment-status records only. No payment is processed.':'سجلات حالة دفع تجريبية فقط. لا تتم معالجة أي مدفوعات.',
+  'Admin sign in':'دخول المسؤول',
+  'Username':'اسم المستخدم',
+  'Password':'كلمة المرور',
+  'Sign in is not connected in this preview.':'تسجيل الدخول غير متصل في هذه المعاينة.',
+  'Open sample admin dashboard':'افتح لوحة الإدارة التجريبية',
+  'Sample data · local preview only':'بيانات تجريبية · معاينة محلية فقط',
+  'Overview':'نظرة عامة',
+  'Requests':'الطلبات',
+  'Services':'الخدمات',
+  'Clients':'العملاء',
+  'Transactions':'المعاملات',
+  'Active requests':'طلبات نشطة',
+  'Awaiting review':'بانتظار المراجعة',
+  'Registered clients':'العملاء المسجلون',
+  'Recent service requests':'طلبات الخدمة الأخيرة',
+  'Customer':'عميل',
+  'Service':'الخدمة',
+  'Status':'الحالة',
+  'Payment':'الدفع',
+  'Scheduled':'مجدول',
+  'In progress':'قيد التنفيذ',
+  'New':'جديد',
+  'Paid':'مدفوع',
+  'Unpaid':'غير مدفوع',
+  'Mark scheduled':'جدولة الطلب',
+  'Mark complete':'إنهاء الطلب',
+  'Available':'متاحة',
+  'Paused':'متوقفة',
+  'All services are managed by one Contigoo business.':'تدير شركة كونتيجو الواحدة كل الخدمات.',
+  'Admin sections':'أقسام الإدارة',
+  'Service catalogue':'دليل الخدمات',
+  'Service transactions':'معاملات الخدمات',
+  'Complete':'مكتمل',
+  'Contigoo admin':'إدارة كونتيجو',
+  'Back to admin sign in':'العودة إلى دخول المسؤول',
+  'Back to account options':'العودة إلى خيارات الحساب',
   'What’s happening at home?':'إيه اللي محتاج مساعدة في البيت؟',
   'Something’s leaking':'فيه حاجة بتسرّب ميّه',
   'The room won’t cool down':'الأوضة مش بتبرد',
@@ -101,52 +174,29 @@ const arabic = {
   'Find what your home needs. Service availability will depend on your area.':'اعثر على احتياجات بيتك. توفر الخدمات هيعتمد على منطقتك.',
   'Not sure where to start?':'مش عارف تبدأ منين؟',
   'Tell us what needs fixing. We’ll help you describe it.':'قول لنا إيه اللي محتاج يتصلّح، وهنساعدك توصف المشكلة.',
-  'Describe the problem':'اوصف المشكلة', 'YOUR SKILLS. YOUR SHOP. YOUR OPPORTUNITY.':'مهاراتك. متجرك. فرصتك.',
-  'Make yourself':'خلّي شغلك', 'at home on Contigoo.':'يكبر مع كونتيجو.',
-  'Offer services, sell products, or do both.':'قدّم خدمات، بيع منتجات، أو الاتنين مع بعض.',
-  'One business account. Your next chapter.':'حساب أعمال واحد. وخطوة جديدة لشغلك.',
-  'Grow your business':'نمّي شغلك',
+  'Describe the problem':'اوصف المشكلة',
   'Interactive design preview · No bookings or accounts are created.':'معاينة تفاعلية للتصميم · لا يتم إنشاء حجوزات أو حسابات.',
   'Main navigation':'التنقل الرئيسي', 'Home':'الرئيسية', 'Services':'الخدمات',
-  'For business':'للأعمال', 'Account':'الحساب', 'Close dialog':'أغلق النافذة',
+  'My requests':'طلباتي', 'Account':'الحساب', 'Close dialog':'أغلق النافذة',
   'Help, closer to home.':'المساعدة أقرب لبيتك.',
   'Choose the neighbourhood you’re browsing for. You can change it whenever you need.':'اختر المنطقة اللي بتدور فيها على خدمة. تقدر تغيّرها في أي وقت.',
   'City or neighbourhood':'المدينة أو المنطقة', 'e.g. Maadi, Cairo':'مثال: المعادي، القاهرة',
   'An area is enough for now. No full address needed.':'اسم المنطقة كفاية دلوقتي، مش محتاجين عنوانك بالتفصيل.',
   'Use this area':'اختَر المنطقة دي',
-  'This preview remembers your area only while this page is open. Provider coverage hasn’t been connected yet.':'المعاينة بتحتفظ بمنطقتك طول ما الصفحة مفتوحة بس. مناطق تغطية مقدمي الخدمات لسه مش متصلة.',
+  'This preview remembers your area only while this page is open. Service availability is not connected yet.':'المعاينة بتحتفظ بمنطقتك طول ما الصفحة مفتوحة بس. توفر الخدمات لسه مش متصل.',
   'Please enter a city or neighbourhood.':'اكتب اسم المدينة أو المنطقة.',
   'A little attention makes a big difference. Explore help with:':'اهتمام بسيط يفرق كتير. اكتشف المساعدة في:',
   'Request help':'اطلب مساعدة', 'Suggested category for review.':'قسم مقترح للمراجعة.',
-  'Preview only. Services, provider coverage and prices are not live.':'دي معاينة بس. الخدمات وتغطية مقدمي الخدمة والأسعار لسه مش متاحة فعليًا.',
+  'Preview only. Service availability and prices are not live.':'دي معاينة بس. توفر الخدمات والأسعار لسه مش متاحين فعليًا.',
   'What’s happening at home?':'إيه المشكلة في البيت؟',
   'Tell us what needs attention. A short description is a great place to start.':'قول لنا إيه اللي محتاج اهتمام. وصف بسيط بداية كويسة.',
   'For example: the kitchen tap keeps dripping, even when it’s closed.':'مثال: حنفية المطبخ بتسرّب حتى وهي مقفولة.',
   'Continue':'متابعة', 'Use an example for this preview. No request will be sent.':'استخدم مثال في المعاينة. مش هيتبعت أي طلب.',
   'Please add a little more detail (at least 8 characters).':'اكتب تفاصيل أكتر شوية (٨ أحرف على الأقل).',
   'Your problem description is kept while you continue.':'وصف المشكلة محفوظ وإنت بتكمّل الخطوات.',
-  'Your services and your products, together in one place.':'خدماتك ومنتجاتك، مع بعض في مكان واحد.',
-  'Choose how you’d like to use Contigoo.':'اختَر إزاي تحب تستخدم كونتيجو.',
   'Back to your request':'ارجع لطلبك', 'Welcome back.':'أهلًا برجوعك.',
-  'Make yourself at home.':'أهلًا بيك في كونتيجو.', 'Account access':'الدخول للحساب',
-  'Create account':'إنشاء حساب', 'Sign in':'تسجيل الدخول',
-  'Preview your workspace':'عاين مساحة عملك', 'How will you use Contigoo?':'هتستخدم كونتيجو إزاي؟',
-  'Customer':'عميل', 'Get help at home and shop for products.':'اطلب مساعدة لبيتك وتسوق المنتجات.',
-  'Business / provider':'نشاط تجاري / مقدم خدمة', 'What do you offer?':'بتقدّم إيه؟',
-  'Business offerings':'عروض النشاط التجاري', 'Products':'منتجات', 'Both':'الاتنين',
-  'Services and products share one business account.':'الخدمات والمنتجات في حساب أعمال واحد.',
-  'Preview this journey':'عاين الخطوات',
-  'Account-flow preview only. Sign-in and registration are not connected. No personal information is collected or account created.':'دي معاينة لخطوات الحساب بس. التسجيل والدخول مش متصلين. لا يتم جمع بيانات شخصية أو إنشاء حساب.',
-  'Your business profile, services and product catalogue will share one workspace.':'ملف نشاطك وخدماتك وكتالوج منتجاتك هيكونوا في مساحة عمل واحدة.',
-  'Your business profile and service listings will live in one workspace.':'ملف نشاطك وقائمة خدماتك هيكونوا في مساحة عمل واحدة.',
-  'Your business profile and product catalogue will live in one workspace.':'ملف نشاطك وكتالوج منتجاتك هيكونوا في مساحة عمل واحدة.',
-  'After signing in, you would continue with the problem you described.':'بعد تسجيل الدخول، هتكمّل طلب المساعدة للمشكلة اللي وصفتها.',
-  'After signing in, you would be able to manage service requests and product orders.':'بعد تسجيل الدخول، هتقدر تدير طلبات الخدمات والمنتجات.',
-  'One business. More possibilities.':'نشاط واحد. وفرص أكتر.', 'Your home, in good hands.':'بيتك في أيد أمينة.',
-  'This is the end of this design-preview journey. No account, booking, product listing or order has been created.':'دي نهاية خطوات معاينة التصميم. لم يتم إنشاء أي حساب أو حجز أو منتج أو طلب.',
-  'Back to exploring':'ارجع للاستكشاف',
-  'Registration preview':'معاينة إنشاء حساب', 'Sign-in preview':'معاينة تسجيل الدخول',
-  'Back to account options':'ارجع لخيارات الحساب',
+  'Sign in':'تسجيل الدخول',
+  'Back to account options':'العودة إلى خيارات الحساب',
   'Continue with your {category} request.':'كمّل طلبك في قسم {category}.',
   'After signing in, you would continue your {category} request.':'بعد تسجيل الدخول، هتكمّل طلبك في قسم {category}.',
   'After creating an account, you would continue your {category} request.':'بعد إنشاء حساب، هتكمّل طلبك في قسم {category}.',
@@ -217,6 +267,8 @@ function localize(root=document.body){
 }
 function normalizeSearch(value){return value.toLowerCase().normalize('NFKD').replace(/[\u064b-\u065f\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');}
 let activeView='';
+let adminSection='overview';
+let customerAccountMode='login';
 function applyLanguage(){
   language=languageMode==='auto'?detectedLanguage():languageMode;
   document.documentElement.lang=language;
@@ -233,17 +285,30 @@ function applyLanguage(){
   if(sheet.open){
     const draftArea=$('#area')?.value;
     const draftProblem=$('#problem')?.value;
+    const draftAdminUsername=$('#adminUsername')?.value;
+    const draftAdminPassword=$('#adminPassword')?.value;
+    const draftCustomerEmail=$('#customerEmail')?.value;
+    const draftCustomerName=$('#customerName')?.value;
+    const draftCustomerPassword=$('#customerPassword')?.value;
     if(activeView==='location')openLocation();
     else if(activeView==='category')openCategory(state.selectedCategory.id);
     else if(activeView==='problem')openProblem();
     else if(activeView==='account')openAccount();
-    else if(activeView==='journey')openJourneyPreview();
+    else if(activeView==='customerAccount')openCustomerAccount(customerAccountMode);
+    else if(activeView==='adminSignIn')openAdminSignIn();
+    else if(activeView==='adminPanel')openAdminDashboard(adminSection);
+    else if(activeView==='customerRequests')openCustomerRequests();
     if(draftArea!==undefined&&$('#area'))$('#area').value=draftArea;
     if(draftProblem!==undefined&&$('#problem'))$('#problem').value=draftProblem;
+    if(draftAdminUsername!==undefined&&$('#adminUsername'))$('#adminUsername').value=draftAdminUsername;
+    if(draftAdminPassword!==undefined&&$('#adminPassword'))$('#adminPassword').value=draftAdminPassword;
+    if(draftCustomerEmail!==undefined&&$('#customerEmail'))$('#customerEmail').value=draftCustomerEmail;
+    if(draftCustomerName!==undefined&&$('#customerName'))$('#customerName').value=draftCustomerName;
+    if(draftCustomerPassword!==undefined&&$('#customerPassword'))$('#customerPassword').value=draftCustomerPassword;
   }
 }
 
-const state={filter:'all',query:'',expanded:false,location:'',intent:'account',selectedCategory:null,role:'customer',offering:'both',authMode:'register',problem:''};
+const state={filter:'all',query:'',expanded:false,location:'',intent:'account',selectedCategory:null,problem:''};
 const $=s=>document.querySelector(s);
 const sheet=$('#sheet');
 let returnFocus=null;
@@ -274,11 +339,9 @@ function show(content){
   if(!sheet.open)sheet.showModal();
   sheet.scrollTop=0;
   $('#closeSheet').focus();
-  if(guideStep==='businessAccount'&&activeView==='account')pointToGuideControl();
 }
 function close(){sheet.close();}
 sheet.addEventListener('close',()=>{
-  if(guideStep==='businessAccount')dismissGuide();
   const target=returnFocus?.isConnected&&returnFocus!==document.body?returnFocus:$('#navServices');
   target.focus({preventScroll:true});openingControl=null;
 });
@@ -287,7 +350,7 @@ $('#closeSheet').addEventListener('click',close);
 function toast(message,values={}){clearTimeout(toastTimer);toastContent={message,values};$('#toast').textContent=t(message,values);$('#toast').hidden=false;toastTimer=setTimeout(()=>{$('#toast').hidden=true;toastContent=null;},4500);}
 function openLocation(){
   activeView='location';
-  show(`${photo("neighbourhood","sheet-photo")}<h2>Help, closer to home.</h2><p class="intro">Choose the neighbourhood you’re browsing for. You can change it whenever you need.</p><form id="locationForm"><label class="field-label" for="area">City or neighbourhood</label><input class="field" id="area" name="area" placeholder="e.g. Maadi, Cairo" maxlength="60" value="${escapeHTML(state.location)}" autocomplete="off" required><p class="sheet-caption">An area is enough for now. No full address needed.</p><button class="primary-button sheet-full" type="submit">Use this area ${icon('check')}</button></form><p class="preview-note">This preview remembers your area only while this page is open. Provider coverage hasn’t been connected yet.</p>`);
+  show(`${photo("neighbourhood","sheet-photo")}<h2>Help, closer to home.</h2><p class="intro">Choose the neighbourhood you’re browsing for. You can change it whenever you need.</p><form id="locationForm"><label class="field-label" for="area">City or neighbourhood</label><input class="field" id="area" name="area" placeholder="e.g. Maadi, Cairo" maxlength="60" value="${escapeHTML(state.location)}" autocomplete="off" required><p class="sheet-caption">An area is enough for now. No full address needed.</p><button class="primary-button sheet-full" type="submit">Use this area ${icon('check')}</button></form><p class="preview-note">This preview remembers your area only while this page is open. Service availability is not connected yet.</p>`);
   $('#locationForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#area').value.trim();if(!value){$('#area').setCustomValidity(t('Please enter a city or neighbourhood.'));$('#area').reportValidity();return;}state.location=value;$('#locationLabel').textContent=value;close();toast('Browsing for {area}',{area:value});});
   $('#area').addEventListener('input',()=>$('#area').setCustomValidity(''));
 }
@@ -295,39 +358,65 @@ function openCategory(id){
   activeView='category';
   const category=categories.find(c=>c.id===id);if(!category)return;
   state.selectedCategory=category;state.intent='service';
-  show(`${photo(categoryPhoto[category.id]||category.id,"sheet-photo")}<h2>${category.name}</h2><p class="intro">A little attention makes a big difference. Explore help with:</p><ul class="service-list">${category.items.map(item=>`<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul><button class="primary-button sheet-full" id="requestService">Request help ${icon('tool')}</button><p class="preview-note">${category.proposed?t('Suggested category for review.')+' ':''}${t('Preview only. Services, provider coverage and prices are not live.')}</p>`);
-  $('#requestService').addEventListener('click',()=>{state.role='customer';openAccount();});
+  show(`${photo(categoryPhoto[category.id]||category.id,"sheet-photo")}<h2>${category.name}</h2><p class="intro">A little attention makes a big difference. Explore help with:</p><ul class="service-list">${category.items.map(item=>`<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul><button class="primary-button sheet-full" id="requestService">Request help ${icon('tool')}</button><p class="preview-note">${category.proposed?t('Suggested category for review.')+' ':''}${t('Preview only. Service availability and prices are not live.')}</p>`);
+  $('#requestService').addEventListener('click',openAccount);
 }
 function openProblem(){
   activeView='problem';
   state.intent='problem';state.selectedCategory=null;
   show(`${photo("describe-repair","sheet-photo")}<h2>What’s happening at home?</h2><p class="intro">Tell us what needs attention. A short description is a great place to start.</p><form id="problemForm"><label class="field-label" for="problem">Describe the problem</label><textarea class="field" id="problem" minlength="8" maxlength="500" required placeholder="For example: the kitchen tap keeps dripping, even when it’s closed.">${escapeHTML(state.problem)}</textarea><button class="primary-button sheet-full" type="submit">Continue</button></form><p class="preview-note">Use an example for this preview. No request will be sent.</p>`);
-  $('#problemForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#problem').value.trim();if(value.length<8){$('#problem').setCustomValidity(t('Please add a little more detail (at least 8 characters).'));$('#problem').reportValidity();return;}state.problem=value;state.role='customer';openAccount();});
+  $('#problemForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#problem').value.trim();if(value.length<8){$('#problem').setCustomValidity(t('Please add a little more detail (at least 8 characters).'));$('#problem').reportValidity();return;}state.problem=value;openAccount();});
   $('#problem').addEventListener('input',()=>$('#problem').setCustomValidity(''));
-}
-function openBusiness(){
-  if(guideStep==='joinBusiness')guideStep='businessAccount';
-  state.intent='business';state.role='business';state.selectedCategory=null;openAccount();
-  if(guideStep==='businessAccount')pointToGuideControl(true);
 }
 function openAccount(){
   activeView='account';
-  const returning=state.authMode==='signin';
-  const context=state.intent==='service'?t('Continue with your {category} request.',{category:language==='ar'?t(state.selectedCategory.name):state.selectedCategory.name.toLowerCase()}):state.intent==='problem'?'Your problem description is kept while you continue.':state.intent==='business'?'Your services and your products, together in one place.':'Choose how you’d like to use Contigoo.';
-  show(`${state.intent==='service'||state.intent==='problem'?'<button class="back-button" id="backToIntent">Back to your request</button>':''}<h2>${returning?'Welcome back.':'Make yourself at home.'}</h2><p class="intro">${escapeHTML(context)}</p><div class="account-tabs" role="group" aria-label="Account access"><button data-mode="register">Create account</button><button data-mode="signin">Sign in</button></div><p class="field-label">${returning?'Preview your workspace':'How will you use Contigoo?'}</p><div class="sheet-options"><button class="option" data-role="customer" aria-pressed="${state.role==='customer'}">${photo("customer","option-photo")}<span><strong>Customer</strong><small>Get help at home and shop for products.</small></span></button><button class="option" data-role="business" aria-pressed="${state.role==='business'}">${photo("business","option-photo")}<span><strong>Business / provider</strong><small>Offer services, sell products, or do both.</small></span></button></div><div id="offeringFields" ${state.role==='business'?'':'hidden'}><p class="field-label">What do you offer?</p><div class="offer-options" role="group" aria-label="Business offerings">${['services','products','both'].map(v=>`<button data-offering="${v}" aria-pressed="${state.offering===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div><p class="sheet-caption">Services and products share one business account.</p></div><button class="primary-button sheet-full" id="continueAccount">Preview this journey</button><p class="preview-note">Account-flow preview only. Sign-in and registration are not connected. No personal information is collected or account created.</p>`);
+  const context=state.intent==='service'?t('Continue with your {category} request.',{category:language==='ar'?t(state.selectedCategory.name):state.selectedCategory.name.toLowerCase()}):state.intent==='problem'?'Your problem description is kept while you continue.':'Find home services, follow your requests, or access business administration.';
+  show(`${state.intent==='service'||state.intent==='problem'?'<button class="back-button" id="backToIntent">Back to your request</button>':''}<h2>Your Contigoo account</h2><p class="intro">${escapeHTML(context)}</p><div class="account-actions"><button class="option" id="customerAccount">${icon('user')}<span><strong>Customer sign in</strong><small>Follow your service requests.</small></span></button><button class="option" id="customerRegister">${icon('plus')}<span><strong>Create customer account</strong><small>Save your details and request history.</small></span></button><button class="option" id="adminEntry">${icon('lock')}<span><strong>Business admin</strong><small>Secure workspace for the Contigoo operating team.</small></span></button></div><p class="preview-note">Customer account creation and sign-in are not connected in this static preview.</p>`);
   $('#backToIntent')?.addEventListener('click',()=>state.intent==='service'?openCategory(state.selectedCategory.id):openProblem());
-  sheet.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{state.authMode=b.dataset.mode;openJourneyPreview();}));
-  sheet.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>{state.role=b.dataset.role;sheet.querySelectorAll('[data-role]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#offeringFields').hidden=state.role!=='business';}));
-  sheet.querySelectorAll('[data-offering]').forEach(b=>b.addEventListener('click',()=>{state.offering=b.dataset.offering;sheet.querySelectorAll('[data-offering]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
-  $('#continueAccount').addEventListener('click',openJourneyPreview);
+  $('#customerAccount').addEventListener('click',()=>openCustomerAccount('login'));
+  $('#customerRegister').addEventListener('click',()=>openCustomerAccount('register'));
+  $('#adminEntry').addEventListener('click',openAdminSignIn);
 }
-function openJourneyPreview(){
-  activeView='journey';
-  const business=state.role==='business';
-  const next=business?(state.offering==='both'?'Your business profile, services and product catalogue will share one workspace.':state.offering==='services'?'Your business profile and service listings will live in one workspace.':'Your business profile and product catalogue will live in one workspace.'):(state.intent==='service'?t(state.authMode==='signin'?'After signing in, you would continue your {category} request.':'After creating an account, you would continue your {category} request.',{category:language==='ar'?t(state.selectedCategory.name):state.selectedCategory.name.toLowerCase()}):state.intent==='problem'?(state.authMode==='signin'?'After signing in, you would continue with the problem you described.':'After creating an account, you would continue with the problem you described.'):(state.authMode==='signin'?'After signing in, you would be able to manage service requests and product orders.':'After creating an account, you would be able to manage service requests and product orders.'));
-  show(`<div class="preview-complete"><button class="back-button" id="backToAccount">Back to account options</button><p class="eyebrow">${state.authMode==='signin'?'Sign-in preview':'Registration preview'}</p>${photo(business?"business":"customer","sheet-photo")}<h2>${business?'One business. More possibilities.':'Your home, in good hands.'}</h2><p class="intro">${escapeHTML(next)}</p><p class="preview-note">This is the end of this design-preview journey. No account, booking, product listing or order has been created.</p><button class="primary-button sheet-full" id="backHome">Back to exploring</button></div>`);
-  $('#backToAccount').addEventListener('click',openAccount);
-  $('#backHome').addEventListener('click',close);
+function openCustomerAccount(mode='login'){
+  activeView='customerAccount';
+  customerAccountMode=mode;
+  const registering=mode==='register';
+  show(`<h2>${registering?'Create customer account':'Customer sign in'}</h2><p class="intro">Use a customer account to save your details and track service requests.</p><form id="customerLoginForm">${registering?'<label class="field-label" for="customerName">Your name</label><input class="field" id="customerName" autocomplete="name">':''}<label class="field-label" for="customerEmail">Email address</label><input class="field" id="customerEmail" type="email" autocomplete="email" placeholder="you@example.com"><label class="field-label" for="customerPassword">Password</label><input class="field" id="customerPassword" type="password" autocomplete="${registering?'new-password':'current-password'}"><button class="primary-button sheet-full" type="submit">${registering?'Create account':'Sign in'}</button></form><p class="preview-note">Customer authentication is not connected in this design preview. No account or request will be created.</p><button class="back-button" id="customerBack">Back to account options</button>`);
+  $('#customerLoginForm').addEventListener('submit',e=>{e.preventDefault();toast(registering?'Account creation is not connected in this preview.':'Sign in is not connected in this preview.');});
+  $('#customerBack').addEventListener('click',openAccount);
+}
+function openCustomerRequests(){
+  activeView='customerRequests';
+  show(`<h2>My service requests</h2><p class="intro">Sign in to follow your service requests and see updates from Contigoo.</p><button class="primary-button sheet-full" id="requestsSignIn">Customer sign in</button><p class="preview-note">Request history and customer authentication are not connected in this preview.</p>`);
+  $('#requestsSignIn').addEventListener('click',openCustomerAccount);
+}
+function openAdminSignIn(){
+  activeView='adminSignIn';
+  show(`<button class="back-button" id="adminBack">Back to account options</button><span class="admin-mark">${icon('shield')}</span><h2>Business admin sign in</h2><p class="intro">Private workspace for the one Contigoo business. Manage services, clients, service requests and transaction records.</p><form id="adminLoginForm"><label class="field-label" for="adminUsername">Username</label><input class="field" id="adminUsername" autocomplete="username"><label class="field-label" for="adminPassword">Password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password"><button class="primary-button sheet-full" type="submit">Sign in</button></form><p class="preview-note">Authentication and server access are not connected in this static preview. No credentials are stored or checked here.</p><button class="secondary-button sheet-full" id="openAdminPreview">Open sample admin dashboard</button>`);
+  $('#adminBack').addEventListener('click',openAccount);
+  $('#adminLoginForm').addEventListener('submit',e=>{e.preventDefault();toast('Sign in is not connected in this preview.');});
+  $('#openAdminPreview').addEventListener('click',()=>openAdminDashboard('overview'));
+}
+function openAdminDashboard(section='overview'){
+  activeView='adminPanel';
+  adminSection=section;
+  const sections=['overview','requests','services','clients','transactions'];
+  const labels={overview:'Overview',requests:'Requests',services:'Services',clients:'Clients',transactions:'Transactions'};
+  let content='';
+  if(section==='overview')content=`<div class="admin-stats"><article><strong>8</strong><span>Active requests</span></article><article><strong>3</strong><span>Awaiting review</span></article><article><strong>126</strong><span>Registered clients</span></article></div><h3>Recent service requests</h3>${adminRequestRows()}`;
+  if(section==='requests')content=`<h3>Service requests</h3>${adminRequestRows()}`;
+  if(section==='services')content=`<h3>Service catalogue</h3><p class="sheet-caption">All services are managed by one Contigoo business.</p><div class="admin-list">${categories.slice(0,6).map((c,i)=>`<article><span>${t(c.name)}</span><button type="button" class="status-pill" data-service-toggle="${i}" data-status="${i===4?'paused':'available'}">${t(i===4?'Paused':'Available')}</button></article>`).join('')}</div>`;
+  if(section==='clients')content=`<h3>Clients</h3><div class="admin-list"><article><span>Amira Hassan</span><small>4 service requests</small></article><article><span>Omar Saleh</span><small>2 service requests</small></article><article><span>Mariam Adel</span><small>1 service request</small></article></div>`;
+  if(section==='transactions')content=`<h3>Service transactions</h3><div class="admin-list transaction-list"><article><span>SR-1048 · Plumbing</span><button type="button" class="status-pill" data-payment="0" data-status="unpaid">${t('Unpaid')}</button></article><article><span>SR-1047 · Cleaning</span><button type="button" class="status-pill" data-payment="1" data-status="paid">${t('Paid')}</button></article><article><span>SR-1046 · Air conditioning</span><button type="button" class="status-pill" data-payment="2" data-status="unpaid">${t('Unpaid')}</button></article></div><p class="sheet-caption">Sample payment-status records only. No payment is processed.</p>`;
+  show(`<button class="back-button" id="adminExit">Back to admin sign in</button><div class="admin-heading"><span class="admin-mark">${icon('shield')}</span><div><h2>Contigoo admin</h2><p>One business · customer services</p></div></div><p class="preview-note">Sample data · local preview only</p><nav class="admin-tabs" aria-label="Admin sections">${sections.map(id=>`<button type="button" data-admin-section="${id}" aria-current="${section===id?'page':'false'}">${labels[id]}</button>`).join('')}</nav><div class="admin-content">${content}</div>`);
+  $('#adminExit').addEventListener('click',openAdminSignIn);
+  sheet.querySelectorAll('[data-admin-section]').forEach(button=>button.addEventListener('click',()=>openAdminDashboard(button.dataset.adminSection)));
+  sheet.querySelectorAll('[data-service-toggle]').forEach(button=>button.addEventListener('click',()=>{button.dataset.status=button.dataset.status==='available'?'paused':'available';button.textContent=t(button.dataset.status==='available'?'Available':'Paused');}));
+  sheet.querySelectorAll('[data-payment]').forEach(button=>button.addEventListener('click',()=>{button.dataset.status=button.dataset.status==='paid'?'unpaid':'paid';button.textContent=t(button.dataset.status==='paid'?'Paid':'Unpaid');}));
+  sheet.querySelectorAll('[data-request-status]').forEach(button=>button.addEventListener('click',()=>{const row=button.closest('.admin-request');const label=row.querySelector('[data-current-status]');label.textContent=t(button.dataset.requestStatus==='complete'?'Complete':'Scheduled');}));
+}
+function adminRequestRows(){
+  return `<div class="admin-requests"><article class="admin-request"><div><strong>SR-1048</strong><span>Plumbing · Amira Hassan</span><small>Today, 10:30</small></div><span class="request-state" data-current-status>New</span><div class="request-actions"><button type="button" data-request-status="scheduled">Mark scheduled</button><button type="button" data-request-status="complete">Mark complete</button></div></article><article class="admin-request"><div><strong>SR-1047</strong><span>Cleaning · Omar Saleh</span><small>Tomorrow, 09:00</small></div><span class="request-state">Scheduled</span></article><article class="admin-request"><div><strong>SR-1046</strong><span>Air conditioning · Mariam Adel</span><small>Awaiting review</small></div><span class="request-state">New</span></article></div>`;
 }
 function goServices(){
   if(guideStep==='findService'){startGuide('search');return;}
@@ -341,8 +430,6 @@ const guideKey = 'contigoo.interactiveGuideSeen';
 const guideSteps = {
   findService: {target:'#findHelp', message:'Tap Find a service to see the kinds of help available for your home.'},
   search: {target:'#serviceSearch', anchor:'.search-wrap', message:'Search for what needs fixing, or choose a service below.'},
-  joinBusiness: {target:'#joinBusiness', message:'Tap Grow your business to see how to offer services, sell products, or do both.'},
-  businessAccount: {target:'[data-mode="register"]', anchor:'.account-tabs', message:'Choose what you offer, then create your business account. Already have one? Select Sign in.'},
 };
 let guideStep;
 let guideTarget;
@@ -389,15 +476,11 @@ function closeGuide(){
 $('#dismissGuide').addEventListener('click',closeGuide);
 $('#dismissTip').addEventListener('click',closeGuide);
 $('#guideServices').addEventListener('click',()=>startGuide('findService'));
-$('#guideBusiness').addEventListener('click',()=>startGuide('joinBusiness'));
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&(event.target===guideTarget||guideTip.contains(event.target)||visitGuide.contains(event.target))){
     event.preventDefault();closeGuide();
   }
 });
-sheet.addEventListener('click',event=>{
-  if(guideStep==='businessAccount'&&event.target.closest('[data-mode],#continueAccount'))dismissGuide();
-},true);
 $('#locationButton').addEventListener('click',openLocation);
 $('#findHelp').addEventListener('click',goServices);
 $('#browseServices').addEventListener('click',goServices);
@@ -407,9 +490,8 @@ $('#everydayGrid').addEventListener('click',event=>{
 });
 $('#navServices').addEventListener('click',goServices);
 $('#navHome').addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
-$('#navBusiness').addEventListener('click',openBusiness);
-$('#joinBusiness').addEventListener('click',openBusiness);
-$('#navAccount').addEventListener('click',()=>{state.intent='account';state.selectedCategory=null;state.role='customer';openAccount();});
+$('#navAccount').addEventListener('click',()=>{state.intent='account';state.selectedCategory=null;openAccount();});
+$('#navRequests').addEventListener('click',openCustomerRequests);
 $('#describeProblem').addEventListener('click',openProblem);
 $('#serviceSearch').addEventListener('input',e=>{if(guideStep==='search')dismissGuide();state.query=e.target.value;renderCategories();});
 $('#categoryGrid').addEventListener('click',e=>{const button=e.target.closest('[data-category]');if(button){if(guideStep==='search')dismissGuide();openCategory(button.dataset.category);}});
