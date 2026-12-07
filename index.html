@@ -1,94 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5faf8">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="manifest" href="manifest.webmanifest?v=8f1df163162f8802">
-  <link rel="apple-touch-icon" href="app-icon-192.png?v=b390a188e9cfe22b">
-  <meta name="description" content="Contigoo — a little help for everything at home.">
-  <title>Contigoo · Feel at home</title>
-  <link rel="stylesheet" href="styles.css?v=672df26e08cbfa32">
-  <script src="app.js?v=b0688352bdb3fd90" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="0; url=https://missed-hosts-essay-gay.trycloudflare.com/">
+  <title>Contigoo</title>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to services</a>
-  <header class="app-header">
-    <div class="header-inner">
-      <a class="brand" href="#" aria-label="Contigoo home">contigoo<span class="brand-smile" aria-hidden="true"></span></a>
-      <span class="header-tagline">A little help. A happier home.</span>
-      <button class="location-button" id="locationButton" aria-haspopup="dialog"><span class="location-symbol" data-icon="pin"></span><span><small>YOUR NEIGHBOURHOOD</small><strong id="locationLabel">Choose your area</strong></span><span data-icon="chevron"></span></button>
-    </div>
-    <div class="language-controls">
-      <span id="languageLabel">Language</span>
-      <div id="languageMode" class="language-buttons" role="group" aria-labelledby="languageLabel" aria-describedby="languageStatus">
-        <button type="button" data-language="auto" aria-pressed="true">Auto</button>
-        <button type="button" data-language="ar" lang="ar" aria-pressed="false">العربية</button>
-        <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
-      </div>
-      <span id="languageStatus" class="sr-only" role="status"></span>
-    </div>
-  </header>
-
-  <main id="main">
-    <aside class="visit-guide" id="visitGuide" aria-labelledby="visitGuideTitle" hidden>
-      <div>
-        <h2 id="visitGuideTitle">New to Contigoo?</h2>
-      <p>Need a hand with something at home?</p>
-      </div>
-      <div class="visit-actions">
-        <button type="button" class="primary-button" id="guideServices">Show me home services</button>
-        <button type="button" class="text-button" id="dismissGuide">Skip guide</button>
-      </div>
-    </aside>
-    <aside class="guide-tip" id="guideTip" aria-label="Getting started" hidden>
-      <p id="guideTipText" role="status"></p>
-      <button type="button" class="text-button" id="dismissTip">Skip guide</button>
-    </aside>
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <h1 id="heroTitle">Home needs a hand?</h1>
-        <button class="primary-button" id="findHelp">Find a service <span data-icon="search"></span></button>
-      </div>
-      <img class="home-photo" src="home-repair.webp?v=5b90cbda121e6241" width="960" height="640" alt="" fetchpriority="high">
-    </section>
-
-    <section class="everyday-help" aria-labelledby="everydayHelpTitle">
-      <h2 id="everydayHelpTitle">What’s happening at home?</h2>
-      <div class="everyday-grid" id="everydayGrid">
-        <button type="button" class="everyday-card" data-issue="plumbing">
-          <img src="leaking-tap.webp?v=86db449dcab89bcb" width="640" height="426" alt="">
-          <span>Something’s leaking</span>
-        </button>
-        <button type="button" class="everyday-card" data-issue="ac">
-          <img src="ac-remote.webp?v=31c8eaa737eac2f8" width="640" height="426" alt="">
-          <span>The room won’t cool down</span>
-        </button>
-      </div>
-      <button type="button" class="text-button browse-services" id="browseServices">Browse all services</button>
-    </section>
-
-    <section class="services" id="services" aria-labelledby="servicesTitle">
-      <div class="section-heading"><div><p class="eyebrow">A HELPING HAND, ROOM BY ROOM</p><h2 id="servicesTitle">What can we help with?</h2></div><span class="category-count">Explore your home</span></div>
-      <div class="search-wrap"><span data-icon="search"></span><label class="sr-only" for="serviceSearch">Search household services</label><input id="serviceSearch" type="search" placeholder="Try “leaky tap” or “air conditioning”" autocomplete="off"><kbd aria-hidden="true">Search</kbd></div>
-      <div class="filter-row" role="group" aria-label="Filter categories"><button class="filter active" data-filter="all" aria-pressed="true">All services</button><button class="filter" data-filter="repair" aria-pressed="false">Repairs</button><button class="filter" data-filter="care" aria-pressed="false">Home care</button><button class="filter" data-filter="improve" aria-pressed="false">Improvements</button></div>
-      <p class="sr-only" id="searchStatus" role="status"></p>
-      <div class="category-grid" id="categoryGrid"></div>
-      <div class="empty-state" id="emptySearch" hidden><span data-icon="search"></span><h3>Let’s try another word</h3><p>Try a room, a repair, or a service such as plumbing.</p><button class="text-button" id="clearSearch">Show all services</button></div>
-      <button class="all-categories" id="allCategories">Explore all 18 categories <span data-icon="plus"></span></button>
-      <p class="catalogue-note">Find what your home needs. Service availability will depend on your area.</p>
-    </section>
-
-    <section class="need-help" aria-labelledby="notSureTitle"><img class="help-photo" src="describe-repair.webp?v=70ddd41be33c7642" width="640" height="426" alt="" loading="lazy"><div><h3 id="notSureTitle">Not sure where to start?</h3><p>Tell us what needs fixing. We’ll help you describe it.</p></div><button class="secondary-button" id="describeProblem">Describe the problem</button></section>
-
-    <footer class="page-footer"><span class="brand footer-brand">contigoo</span><span>A little help. A happier home.</span><small>Interactive demo · Data stays in this browser; no real bookings or payments.</small></footer>
-  </main>
-
-  <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item selected" id="navHome" aria-current="page"><span data-icon="home"></span><span>Home</span></button><button class="nav-item" id="navServices"><span data-icon="grid"></span><span>Services</span></button><button class="nav-item" id="navRequests"><span data-icon="message"></span><span>My requests</span></button><button class="nav-item" id="navAccount"><span data-icon="user"></span><span>Account</span></button></nav>
-
-  <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet-handle" aria-hidden="true"></div><button class="close-button" id="closeSheet" aria-label="Close dialog"><span data-icon="close"></span></button><div class="sheet-language" id="sheetLanguage" role="group" aria-label="Language"><button type="button" data-sheet-language="ar" lang="ar">العربية</button><button type="button" data-sheet-language="en" lang="en">English</button></div><div id="sheetContent"></div></dialog>
-  <div class="toast" id="toast" role="status" hidden></div>
+  <p>Opening the Contigoo web app…</p>
+  <p><a href="https://missed-hosts-essay-gay.trycloudflare.com/">Continue to Contigoo</a></p>
+  <script>window.location.replace('https://missed-hosts-essay-gay.trycloudflare.com/');</script>
 </body>
 </html>
