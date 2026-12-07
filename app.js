@@ -639,6 +639,25 @@ $('#sheetLanguage').addEventListener('click',event=>{
   applyLanguage();
 });
 window.addEventListener('languagechange',()=>{if(languageMode==='auto')applyLanguage();});
+
+// Three quick taps from the published preview open the real, protected admin app.
+const homeLogo=document.querySelector('.app-header .brand');
+if(homeLogo){
+  let logoActivations=0;
+  let logoActivationTimer;
+  homeLogo.addEventListener('click',event=>{
+    event.preventDefault();
+    logoActivations+=1;
+    window.clearTimeout(logoActivationTimer);
+    if(logoActivations===3){
+      logoActivations=0;
+      window.location.assign(new URL('admin/',window.location.href));
+      return;
+    }
+    logoActivationTimer=window.setTimeout(()=>{logoActivations=0;},2000);
+  });
+}
+
 paintIcons();applyLanguage();
 function showGuideOnFirstVisit(){
   for(const name of ['localStorage','sessionStorage']){
