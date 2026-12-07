@@ -3,11 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=https://missed-hosts-essay-gay.trycloudflare.com/admin/login">
   <title>Contigoo admin</title>
 </head>
 <body>
-  <p>Opening the Contigoo demo admin…</p>
-  <p><a href="https://missed-hosts-essay-gay.trycloudflare.com/admin/login">Continue to admin sign in</a></p>
+  <p id="status">Checking the admin entry…</p>
+  <script>
+    const entryKey = 'contigoo-admin-entry';
+    let allowed = false;
+    try {
+      allowed = sessionStorage.getItem(entryKey) === 'three-logo-taps';
+      sessionStorage.removeItem(entryKey);
+    } catch {}
+    if (!allowed) {
+      window.location.replace('../');
+    } else {
+      window.location.replace('https://missed-hosts-essay-gay.trycloudflare.com/admin/login');
+    }
+  </script>
 </body>
 </html>
